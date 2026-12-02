@@ -15,9 +15,10 @@ export const site = {
 
 export type Lang = 'en' | 'sk' | 'uk' | 'ru';
 
-export const langs: { code: Lang; label: string; path: string }[] = [
-  { code: 'sk', label: 'SK', path: '/sk/' },
-  { code: 'uk', label: 'UA', path: '/uk/' },
-  { code: 'en', label: 'EN', path: '/' },
-  { code: 'ru', label: 'RU', path: '/ru/' },
+// label — короткая кнопка в шапке, name — полное название (для подсказки и экранных дикторов)
+export const langs: { code: Lang; label: string; name: string; path: string }[] = [
+  { code: 'sk', label: 'SK', name: 'Slovenčina', path: '/sk/' },
+  { code: 'uk', label: 'UA', name: 'Українська', path: '/uk/' },
+  { code: 'en', label: 'EN', name: 'English', path: '/' },
+  { code: 'ru', label: 'RU', name: 'Русский', path: '/ru/' },
 ];

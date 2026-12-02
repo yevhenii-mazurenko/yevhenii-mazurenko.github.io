@@ -14,7 +14,7 @@ type Project = {
 
 type Dict = {
   meta: { title: string; description: string };
-  nav: { services: string; work: string; process: string; contact: string };
+  nav: { services: string; work: string; process: string; contact: string; label: string; langs: string };
   hero: {
     status: string;
     title: string;
@@ -62,7 +62,7 @@ export const ui: Record<Lang, Dict> = {
       description:
         'Developer in Bratislava. Fast multilingual websites, online booking, Discord and Telegram bots, AI automation. SK · UA · EN · RU.',
     },
-    nav: { services: 'Services', work: 'Work', process: 'Process', contact: 'Contact' },
+    nav: { services: 'Services', work: 'Work', process: 'Process', contact: 'Contact', label: 'Main navigation', langs: 'Language' },
     hero: {
       status: 'Taking new projects',
       title: 'Websites, bots and AI automation —',
@@ -120,7 +120,7 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'Online store for a coffee roastery',
           tag: 'WooCommerce store',
-          text: 'Demo shop “Lumo Roastery” for Slovakia and Czechia: a custom child theme and my own plugin (grind choice saved to the order, free-shipping progress bar, “ships today” countdown), EUR prices, SK/CZ shipping, a 12-product catalog. Opens right in your browser.',
+          text: 'Demo shop “Lumo Roastery” for Slovakia and Czechia: a custom child theme and my own plugin (grind choice saved to the order, free-shipping progress bar, “ships today” countdown), EUR prices, SK/CZ shipping, a 12-product catalog. Opens right in your browser (the first load takes about 30 seconds).',
           stack: stacks.woo,
           live: true,
           link: links.woo,
@@ -199,7 +199,7 @@ export const ui: Record<Lang, Dict> = {
       description:
         'Vývojár v Bratislave. Rýchle viacjazyčné weby, online rezervácie, Discord a Telegram boty, AI automatizácia. SK · UA · EN · RU.',
     },
-    nav: { services: 'Služby', work: 'Práce', process: 'Postup', contact: 'Kontakt' },
+    nav: { services: 'Služby', work: 'Práce', process: 'Postup', contact: 'Kontakt', label: 'Hlavná navigácia', langs: 'Jazyk' },
     hero: {
       status: 'Prijímam nové projekty',
       title: 'Weby, boty a AI automatizácia —',
@@ -210,7 +210,7 @@ export const ui: Record<Lang, Dict> = {
       facts: [
         ['4', 'jazyky, v ktorých pracujem'],
         ['6', 'fungujúcich projektov'],
-        ['1–2 týž.', 'bežné spustenie webu'],
+        ['1–2 týždne', 'bežné spustenie webu'],
       ],
     },
     services: {
@@ -257,7 +257,7 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'E-shop pre pražiareň kávy',
           tag: 'WooCommerce e-shop',
-          text: 'Demo obchod „Lumo Roastery“ pre Slovensko a Česko: vlastná child téma a môj plugin (výber mletia sa uloží do objednávky, ukazovateľ dopravy zadarmo, odpočet „odošleme ešte dnes“), ceny v eurách, doprava SK/CZ, katalóg 12 produktov. Otvára sa priamo v prehliadači.',
+          text: 'Demo obchod „Lumo Roastery“ pre Slovensko a Česko: vlastná child téma a môj plugin (výber mletia sa uloží do objednávky, ukazovateľ dopravy zadarmo, odpočet „odošleme ešte dnes“), ceny v eurách, doprava SK/CZ, katalóg 12 produktov. Otvára sa priamo v prehliadači (prvé načítanie trvá asi 30 sekúnd).',
           stack: stacks.woo,
           live: true,
           link: links.woo,
@@ -336,7 +336,7 @@ export const ui: Record<Lang, Dict> = {
       description:
         'Розробник у Братиславі. Швидкі багатомовні сайти, онлайн-запис, боти для Discord і Telegram, AI-автоматизація. SK · UA · EN · RU.',
     },
-    nav: { services: 'Послуги', work: 'Роботи', process: 'Процес', contact: 'Контакт' },
+    nav: { services: 'Послуги', work: 'Роботи', process: 'Процес', contact: 'Контакт', label: 'Головна навігація', langs: 'Мова' },
     hero: {
       status: 'Беру нові проєкти',
       title: 'Сайти, боти та AI-автоматизація —',
@@ -394,7 +394,7 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'Інтернет-магазин для обсмажувальні кави',
           tag: 'Магазин на WooCommerce',
-          text: 'Демо-магазин «Lumo Roastery» для Словаччини та Чехії: власна дочірня тема і мій плагін (вибір помелу зберігається в замовленні, шкала до безкоштовної доставки, відлік «відправимо сьогодні»), ціни в євро, доставка SK/CZ, каталог із 12 товарів. Відкривається прямо в браузері.',
+          text: 'Демо-магазин «Lumo Roastery» для Словаччини та Чехії: власна дочірня тема і мій плагін (вибір помелу зберігається в замовленні, шкала до безкоштовної доставки, відлік «відправимо сьогодні»), ціни в євро, доставка SK/CZ, каталог із 12 товарів. Відкривається прямо в браузері (перше завантаження триває близько 30 секунд).',
           stack: stacks.woo,
           live: true,
           link: links.woo,
@@ -473,7 +473,7 @@ export const ui: Record<Lang, Dict> = {
       description:
         'Разработчик в Братиславе. Быстрые многоязычные сайты, онлайн-запись, боты для Discord и Telegram, AI-автоматизация. SK · UA · EN · RU.',
     },
-    nav: { services: 'Услуги', work: 'Работы', process: 'Процесс', contact: 'Контакт' },
+    nav: { services: 'Услуги', work: 'Работы', process: 'Процесс', contact: 'Контакт', label: 'Основная навигация', langs: 'Язык' },
     hero: {
       status: 'Беру новые проекты',
       title: 'Сайты, боты и AI-автоматизация —',
@@ -531,7 +531,7 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'Интернет-магазин для обжарщика кофе',
           tag: 'Магазин на WooCommerce',
-          text: 'Демо-магазин «Lumo Roastery» для Словакии и Чехии: своя дочерняя тема и мой плагин (выбор помола сохраняется в заказе, шкала до бесплатной доставки, отсчёт «отправим сегодня»), цены в евро, доставка SK/CZ, каталог из 12 товаров. Открывается прямо в браузере.',
+          text: 'Демо-магазин «Lumo Roastery» для Словакии и Чехии: своя дочерняя тема и мой плагин (выбор помола сохраняется в заказе, шкала до бесплатной доставки, отсчёт «отправим сегодня»), цены в евро, доставка SK/CZ, каталог из 12 товаров. Открывается прямо в браузере (первая загрузка занимает около 30 секунд).',
           stack: stacks.woo,
           live: true,
           link: links.woo,

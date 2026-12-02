@@ -8,10 +8,26 @@ interface Props {
   lang: Lang;
   title: string;
   description: string;
+  noindex?: boolean; // true для служебных страниц (404), чтобы Google их не индексировал
 }
 
-const { lang, title, description } = Astro.props;
+const { lang, title, description, noindex = false } = Astro.props;
 const site = Astro.site ?? new URL('https://example.com');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL('/og-image.png', site).href;
+const ogLocales: Record<Lang, string> = { en: 'en_US', sk: 'sk_SK', uk: 'uk_UA', ru: 'ru_RU' };
+
+// Структурированные данные: помогают Google понять, кто ты и чем занимаешься
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Yevhenii Mazurenko',
+  url: site.href,
+  jobTitle: 'Web developer',
+  address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' },
+  knowsLanguage: ['sk', 'uk', 'en', 'ru'],
+  sameAs: ['https://github.com/yevhenii-mazurenko', 'https://www.youtube.com/@dota30sec'],
+};
 ---
 
 <!doctype html>
@@ -23,12 +39,24 @@ const site = Astro.site ?? new URL('https://example.com');
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0e0e0c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
     {/* hreflang: подсказывает Google, что это одна страница на разных языках */}
     {langs.map((l) => <link rel="alternate" hreflang={l.code} href={new URL(l.path, site).href} />)}
     <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
+    {/* Превью ссылки в Telegram, Discord, LinkedIn и т.д. */}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Yevhenii Mazurenko" />
+    <meta property="og:locale" content={ogLocales[lang]} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <slot />

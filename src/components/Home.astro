@@ -21,21 +21,28 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
         <span class="logo__mark">{site.initials}</span>
         <span class="logo__name">{site.name}</span>
       </a>
-      <nav class="nav" aria-label="Main">
+      <nav class="nav" aria-label={t.nav.label}>
         <a href="#services">{t.nav.services}</a>
         <a href="#work">{t.nav.work}</a>
         <a href="#process">{t.nav.process}</a>
         <a href="#contact">{t.nav.contact}</a>
       </nav>
-      <div class="langs">
+      <nav class="langs" aria-label={t.nav.langs}>
         {
           langs.map((l) => (
-            <a href={l.path} hreflang={l.code} aria-current={l.code === lang ? 'page' : undefined}>
+            <a
+              href={l.path}
+              hreflang={l.code}
+              lang={l.code}
+              title={l.name}
+              aria-label={l.name}
+              aria-current={l.code === lang ? 'page' : undefined}
+            >
               {l.label}
             </a>
           ))
         }
-      </div>
+      </nav>
     </div>
   </header>
 
