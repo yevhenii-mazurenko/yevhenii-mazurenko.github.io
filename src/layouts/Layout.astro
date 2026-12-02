@@ -1,0 +1,109 @@
+---
+// Общая обёртка каждой страницы: <head>, шрифты, глобальные стили.
+import '@fontsource-variable/unbounded';
+import '@fontsource-variable/onest';
+import { langs, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+}
+
+const { lang, title, description } = Astro.props;
+const site = Astro.site ?? new URL('https://example.com');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0e0e0c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {/* hreflang: подсказывает Google, что это одна страница на разных языках */}
+    {langs.map((l) => <link rel="alternate" hreflang={l.code} href={new URL(l.path, site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #0e0e0c;
+    --surface: #161613;
+    --line: #2b2a25;
+    --text: #f1eee6;
+    --muted: #a39f94;
+    --accent: #d4ff3a;
+    --accent-ink: #141605;
+    --radius: 18px;
+    --wrap: 1160px;
+    --font-display: 'Unbounded Variable', system-ui, sans-serif;
+    --font-body: 'Onest Variable', system-ui, sans-serif;
+    color-scheme: dark;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+</style>
