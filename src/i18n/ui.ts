@@ -71,7 +71,7 @@ export const ui: Record<Lang, Dict> = {
       cta2: 'See my work',
       facts: [
         ['4', 'languages I work in'],
-        ['24/7', 'my Discord bot is online'],
+        ['6', 'working projects'],
         ['1–2 wk', 'typical website launch'],
       ],
     },
@@ -111,7 +111,7 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'Discord bot for a Dota 2 community',
           tag: 'Discord bot',
-          text: 'Player profiles and match stats from the OpenDota API, party search, role and nickname setup, reminders, a random hero picker. Runs 24/7 with auto-restart.',
+          text: 'Player profiles and match stats from the OpenDota API, party search, role and nickname setup, reminders, a random hero picker. Restarts itself automatically after a crash.',
           stack: stacks.bot,
           live: true,
         },
@@ -207,7 +207,7 @@ export const ui: Record<Lang, Dict> = {
       cta2: 'Pozrieť práce',
       facts: [
         ['4', 'jazyky, v ktorých pracujem'],
-        ['24/7', 'beží môj Discord bot'],
+        ['6', 'fungujúcich projektov'],
         ['1–2 týž.', 'bežné spustenie webu'],
       ],
     },
@@ -247,7 +247,7 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'Discord bot pre Dota 2 komunitu',
           tag: 'Discord bot',
-          text: 'Profily hráčov a štatistiky zápasov z OpenDota API, hľadanie partie, nastavenie rolí a prezývok, pripomienky, náhodný hrdina. Beží 24/7 s automatickým reštartom.',
+          text: 'Profily hráčov a štatistiky zápasov z OpenDota API, hľadanie partie, nastavenie rolí a prezývok, pripomienky, náhodný hrdina. Po páde sa sám automaticky reštartuje.',
           stack: stacks.bot,
           live: true,
         },
@@ -343,7 +343,7 @@ export const ui: Record<Lang, Dict> = {
       cta2: 'Подивитися роботи',
       facts: [
         ['4', 'мови, якими працюю'],
-        ['24/7', 'працює мій Discord-бот'],
+        ['6', 'робочих проєктів'],
         ['1–2 тиж.', 'звичайний запуск сайту'],
       ],
     },
@@ -383,7 +383,7 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'Discord-бот для спільноти Dota 2',
           tag: 'Discord-бот',
-          text: 'Профілі гравців і статистика матчів з OpenDota API, пошук паті, налаштування ролей і ніків, нагадування, випадковий герой. Працює 24/7 з автоперезапуском.',
+          text: 'Профілі гравців і статистика матчів з OpenDota API, пошук паті, налаштування ролей і ніків, нагадування, випадковий герой. Після збою сам автоматично перезапускається.',
           stack: stacks.bot,
           live: true,
         },
@@ -479,7 +479,7 @@ export const ui: Record<Lang, Dict> = {
       cta2: 'Посмотреть работы',
       facts: [
         ['4', 'языка, на которых работаю'],
-        ['24/7', 'работает мой Discord-бот'],
+        ['6', 'рабочих проектов'],
         ['1–2 нед.', 'обычный запуск сайта'],
       ],
     },
@@ -519,7 +519,7 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'Discord-бот для сообщества Dota 2',
           tag: 'Discord-бот',
-          text: 'Профили игроков и статистика матчей из OpenDota API, поиск пати, настройка ролей и ников, напоминания, случайный герой. Работает 24/7 с автоперезапуском.',
+          text: 'Профили игроков и статистика матчей из OpenDota API, поиск пати, настройка ролей и ников, напоминания, случайный герой. После сбоя сам автоматически перезапускается.',
           stack: stacks.bot,
           live: true,
         },
