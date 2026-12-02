@@ -107,9 +107,9 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
                   <li>{s}</li>
                 ))}
               </ul>
-              {i === 1 && (
-                <a class="project__link" href={site.youtube} target="_blank" rel="noopener">
-                  {t.work.channel} ↗
+              {p.link && (
+                <a class="project__link" href={p.link.href} target="_blank" rel="noopener">
+                  {t.work.links[p.link.kind]} ↗
                 </a>
               )}
             </article>

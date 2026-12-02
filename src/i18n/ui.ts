@@ -9,6 +9,7 @@ type Project = {
   text: string;
   stack: string[];
   live: boolean; // true = готово и работает, false = в работе
+  link?: { href: string; kind: 'demo' | 'code' | 'channel' }; // кнопка под карточкой
 };
 
 type Dict = {
@@ -24,7 +25,7 @@ type Dict = {
     facts: [string, string][];
   };
   services: { label: string; title: string; items: { title: string; text: string; price: string }[] };
-  work: { label: string; title: string; live: string; wip: string; channel: string; items: Project[] };
+  work: { label: string; title: string; live: string; wip: string; links: Record<'demo' | 'code' | 'channel', string>; items: Project[] };
   why: { label: string; title: string; items: { title: string; text: string }[] };
   process: { label: string; title: string; steps: { title: string; text: string }[] };
   contact: { label: string; title: string; text: string };
@@ -36,7 +37,22 @@ const stacks = {
   shorts: ['Python', 'ffmpeg', 'TTS', 'Whisper'],
   tiktok: ['Python', 'ffmpeg', 'TTS', 'AI images'],
   booking: ['Astro', 'Telegram Bot API', 'Vercel'],
+  woo: ['WordPress', 'WooCommerce', 'PHP', 'Python'],
+  scraper: ['Python', 'requests', 'BeautifulSoup', 'openpyxl'],
+  shortsMaker: ['Python', 'faster-whisper', 'ffmpeg'],
 };
+
+// Ссылки на живые демо и код (общие для всех языков).
+const repo = 'https://github.com/yevhenii-mazurenko/portfolio/tree/main';
+const links = {
+  woo: {
+    kind: 'demo',
+    href: 'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/yevhenii-mazurenko/portfolio/main/woo-demo/dist/blueprint.json',
+  },
+  scraper: { kind: 'code', href: `${repo}/scraper-demo` },
+  shortsMaker: { kind: 'code', href: `${repo}/shorts-maker` },
+  channel: { kind: 'channel', href: 'https://www.youtube.com/@dota30sec' },
+} as const;
 
 export const ui: Record<Lang, Dict> = {
   en: {
@@ -90,7 +106,7 @@ export const ui: Record<Lang, Dict> = {
       title: 'Projects I built and run',
       live: 'Live',
       wip: 'In progress',
-      channel: 'Open the channel',
+      links: { demo: 'Open live demo', code: 'View code', channel: 'Open the channel' },
       items: [
         {
           title: 'Discord bot for a Dota 2 community',
@@ -100,11 +116,36 @@ export const ui: Record<Lang, Dict> = {
           live: true,
         },
         {
+          title: 'Online store for a coffee roastery',
+          tag: 'WooCommerce store',
+          text: 'Demo shop “Lumo Roastery” for Slovakia and Czechia: a custom child theme and my own plugin (grind choice saved to the order, free-shipping progress bar, “ships today” countdown), EUR prices, SK/CZ shipping, a 12-product catalog. Opens right in your browser.',
+          stack: stacks.woo,
+          live: true,
+          link: links.woo,
+        },
+        {
+          title: 'Product catalog scraper to Excel',
+          tag: 'Data collection',
+          text: 'Walks every page of an online store, collects 1,000 products in parallel with retries and delivers a clean Excel report with filters and a per-category summary. Easy to adapt for price monitoring.',
+          stack: stacks.scraper,
+          live: true,
+          link: links.scraper,
+        },
+        {
           title: 'Shorts pipeline for my YouTube channel',
           tag: 'Content automation',
           text: 'My Dota 2 channel “DOTA IN 30 SECONDS”. Scripts turn a written scenario into a finished 30-second vertical video with voice-over and subtitles, and new videos go out on a daily schedule.',
           stack: stacks.shorts,
           live: true,
+          link: links.channel,
+        },
+        {
+          title: 'Shorts maker with animated captions',
+          tag: 'Video tool',
+          text: 'Turns any moment of a long video or stream into a 9:16 Short: Whisper transcribes it word by word, bold captions pop in 2–3 words at a time, ffmpeg renders the clip and an .srt file.',
+          stack: stacks.shortsMaker,
+          live: true,
+          link: links.shortsMaker,
         },
         {
           title: 'Story video generator for TikTok',
@@ -201,7 +242,7 @@ export const ui: Record<Lang, Dict> = {
       title: 'Projekty, ktoré som postavil a prevádzkujem',
       live: 'Funguje',
       wip: 'Rozpracované',
-      channel: 'Otvoriť kanál',
+      links: { demo: 'Otvoriť demo', code: 'Pozrieť kód', channel: 'Otvoriť kanál' },
       items: [
         {
           title: 'Discord bot pre Dota 2 komunitu',
@@ -211,11 +252,36 @@ export const ui: Record<Lang, Dict> = {
           live: true,
         },
         {
+          title: 'E-shop pre pražiareň kávy',
+          tag: 'WooCommerce e-shop',
+          text: 'Demo obchod „Lumo Roastery“ pre Slovensko a Česko: vlastná child téma a môj plugin (výber mletia sa uloží do objednávky, ukazovateľ dopravy zadarmo, odpočet „odošleme ešte dnes“), ceny v eurách, doprava SK/CZ, katalóg 12 produktov. Otvára sa priamo v prehliadači.',
+          stack: stacks.woo,
+          live: true,
+          link: links.woo,
+        },
+        {
+          title: 'Zber katalógu produktov do Excelu',
+          tag: 'Zber dát',
+          text: 'Prejde všetky stránky e-shopu, paralelne zozbiera 1 000 produktov s opakovaním pri chybách a odovzdá prehľadný Excel s filtrami a súhrnom podľa kategórií. Ľahko sa upraví na sledovanie cien.',
+          stack: stacks.scraper,
+          live: true,
+          link: links.scraper,
+        },
+        {
           title: 'Výroba Shorts pre môj YouTube kanál',
           tag: 'Automatizácia obsahu',
           text: 'Môj Dota 2 kanál „DOTA ZA 30 SEKÚND“. Skripty zmenia napísaný scenár na hotové 30-sekundové vertikálne video s hlasom a titulkami a nové videá vychádzajú podľa denného plánu.',
           stack: stacks.shorts,
           live: true,
+          link: links.channel,
+        },
+        {
+          title: 'Shorts maker s animovanými titulkami',
+          tag: 'Video nástroj',
+          text: 'Z ľubovoľného momentu dlhého videa alebo streamu urobí Short 9:16: Whisper prepíše reč slovo po slove, výrazné titulky naskakujú po 2–3 slovách, ffmpeg vyrenderuje klip aj súbor .srt.',
+          stack: stacks.shortsMaker,
+          live: true,
+          link: links.shortsMaker,
         },
         {
           title: 'Generátor príbehových videí pre TikTok',
@@ -312,7 +378,7 @@ export const ui: Record<Lang, Dict> = {
       title: 'Проєкти, які я зробив і підтримую',
       live: 'Працює',
       wip: 'У роботі',
-      channel: 'Відкрити канал',
+      links: { demo: 'Відкрити демо', code: 'Подивитися код', channel: 'Відкрити канал' },
       items: [
         {
           title: 'Discord-бот для спільноти Dota 2',
@@ -322,11 +388,36 @@ export const ui: Record<Lang, Dict> = {
           live: true,
         },
         {
+          title: 'Інтернет-магазин для обсмажувальні кави',
+          tag: 'Магазин на WooCommerce',
+          text: 'Демо-магазин «Lumo Roastery» для Словаччини та Чехії: власна дочірня тема і мій плагін (вибір помелу зберігається в замовленні, шкала до безкоштовної доставки, відлік «відправимо сьогодні»), ціни в євро, доставка SK/CZ, каталог із 12 товарів. Відкривається прямо в браузері.',
+          stack: stacks.woo,
+          live: true,
+          link: links.woo,
+        },
+        {
+          title: 'Збір каталогу товарів в Excel',
+          tag: 'Збір даних',
+          text: 'Проходить усі сторінки інтернет-магазину, паралельно збирає 1 000 товарів із повторами при помилках і видає охайний Excel із фільтрами та зведенням за категоріями. Легко адаптувати під моніторинг цін.',
+          stack: stacks.scraper,
+          live: true,
+          link: links.scraper,
+        },
+        {
           title: 'Виробництво Shorts для мого YouTube-каналу',
           tag: 'Автоматизація контенту',
           text: 'Мій канал про Dota 2 «ДОТА ЗА 30 СЕКУНД». Скрипти перетворюють написаний сценарій на готове 30-секундне вертикальне відео з озвученням і субтитрами, а нові ролики виходять за щоденним розкладом.',
           stack: stacks.shorts,
           live: true,
+          link: links.channel,
+        },
+        {
+          title: 'Shorts maker з анімованими субтитрами',
+          tag: 'Відеоінструмент',
+          text: 'Перетворює будь-який момент довгого відео чи стріму на Short 9:16: Whisper розпізнає мову по словах, яскраві субтитри зʼявляються по 2–3 слова, ffmpeg рендерить кліп і файл .srt.',
+          stack: stacks.shortsMaker,
+          live: true,
+          link: links.shortsMaker,
         },
         {
           title: 'Генератор відео-історій для TikTok',
@@ -423,7 +514,7 @@ export const ui: Record<Lang, Dict> = {
       title: 'Проекты, которые я сделал и поддерживаю',
       live: 'Работает',
       wip: 'В работе',
-      channel: 'Открыть канал',
+      links: { demo: 'Открыть демо', code: 'Посмотреть код', channel: 'Открыть канал' },
       items: [
         {
           title: 'Discord-бот для сообщества Dota 2',
@@ -433,11 +524,36 @@ export const ui: Record<Lang, Dict> = {
           live: true,
         },
         {
+          title: 'Интернет-магазин для обжарщика кофе',
+          tag: 'Магазин на WooCommerce',
+          text: 'Демо-магазин «Lumo Roastery» для Словакии и Чехии: своя дочерняя тема и мой плагин (выбор помола сохраняется в заказе, шкала до бесплатной доставки, отсчёт «отправим сегодня»), цены в евро, доставка SK/CZ, каталог из 12 товаров. Открывается прямо в браузере.',
+          stack: stacks.woo,
+          live: true,
+          link: links.woo,
+        },
+        {
+          title: 'Сбор каталога товаров в Excel',
+          tag: 'Сбор данных',
+          text: 'Проходит все страницы интернет-магазина, параллельно собирает 1 000 товаров с повторами при ошибках и выдаёт аккуратный Excel с фильтрами и сводкой по категориям. Легко адаптировать под мониторинг цен.',
+          stack: stacks.scraper,
+          live: true,
+          link: links.scraper,
+        },
+        {
           title: 'Производство Shorts для моего YouTube-канала',
           tag: 'Автоматизация контента',
           text: 'Мой канал про Dota 2 «ДОТА ЗА 30 СЕКУНД». Скрипты превращают написанный сценарий в готовое 30-секундное вертикальное видео с озвучкой и субтитрами, а новые ролики выходят по ежедневному расписанию.',
           stack: stacks.shorts,
           live: true,
+          link: links.channel,
+        },
+        {
+          title: 'Shorts maker с анимированными субтитрами',
+          tag: 'Видеоинструмент',
+          text: 'Превращает любой момент длинного видео или стрима в Short 9:16: Whisper распознаёт речь по словам, яркие субтитры появляются по 2–3 слова, ffmpeg рендерит клип и файл .srt.',
+          stack: stacks.shortsMaker,
+          live: true,
+          link: links.shortsMaker,
         },
         {
           title: 'Генератор видео-историй для TikTok',
