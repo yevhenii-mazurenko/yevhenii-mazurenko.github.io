@@ -147,7 +147,7 @@ export const ui: Record<Lang, Dict> = {
       title: "Have a project? Let's talk.",
       text: 'Write in any of the four languages. I usually reply within a day.',
     },
-    footer: 'Built with Astro. Hosted on Vercel.',
+    footer: 'Built with Astro. Hosted on GitHub Pages.',
   },
 
   sk: {
@@ -258,7 +258,7 @@ export const ui: Record<Lang, Dict> = {
       title: 'Máte projekt? Poďme sa porozprávať.',
       text: 'Napíšte v ktoromkoľvek zo štyroch jazykov. Zvyčajne odpovedám do jedného dňa.',
     },
-    footer: 'Postavené na Astro. Hosting Vercel.',
+    footer: 'Postavené na Astro. Hosting GitHub Pages.',
   },
 
   uk: {
@@ -369,7 +369,7 @@ export const ui: Record<Lang, Dict> = {
       title: 'Є проєкт? Поговорімо.',
       text: 'Пишіть будь-якою з чотирьох мов. Зазвичай відповідаю протягом дня.',
     },
-    footer: 'Зроблено на Astro. Хостинг Vercel.',
+    footer: 'Зроблено на Astro. Хостинг GitHub Pages.',
   },
 
   ru: {
@@ -480,6 +480,6 @@ export const ui: Record<Lang, Dict> = {
       title: 'Есть проект? Давайте обсудим.',
       text: 'Пишите на любом из четырёх языков. Обычно отвечаю в течение дня.',
     },
-    footer: 'Сделано на Astro. Хостинг Vercel.',
+    footer: 'Сделано на Astro. Хостинг GitHub Pages.',
   },
 };
