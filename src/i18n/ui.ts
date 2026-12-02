@@ -33,7 +33,7 @@ type Dict = {
 };
 
 const stacks = {
-  bot: ['Python', 'discord.py', 'OpenDota API', 'aiohttp'],
+  bot: ['Python', 'discord.py', 'SQLite', 'OpenDota API'],
   shorts: ['Python', 'ffmpeg', 'TTS', 'Whisper'],
   tiktok: ['Python', 'ffmpeg', 'TTS', 'AI images'],
   booking: ['Astro', 'Telegram Bot API', 'Vercel'],
@@ -45,6 +45,7 @@ const stacks = {
 // Ссылки на живые демо и код (общие для всех языков).
 const repo = 'https://github.com/yevhenii-mazurenko/portfolio/tree/main';
 const links = {
+  bot: { kind: 'code', href: 'https://github.com/yevhenii-mazurenko/dota-discord-bot' },
   woo: {
     kind: 'demo',
     href: 'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/yevhenii-mazurenko/portfolio/main/woo-demo/dist/blueprint.json',
@@ -111,9 +112,10 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'Discord bot for a Dota 2 community',
           tag: 'Discord bot',
-          text: 'Player profiles and match stats from the OpenDota API, party search, role and nickname setup, reminders, a random hero picker. Restarts itself automatically after a crash.',
+          text: 'Sets members’ nicknames to their in-game names, hands out position roles, gathers parties with one command and shows player stats from OpenDota. Works on any server: admins configure it right in Discord, in English or Russian.',
           stack: stacks.bot,
           live: true,
+          link: links.bot,
         },
         {
           title: 'Online store for a coffee roastery',
@@ -247,9 +249,10 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'Discord bot pre Dota 2 komunitu',
           tag: 'Discord bot',
-          text: 'Profily hráčov a štatistiky zápasov z OpenDota API, hľadanie partie, nastavenie rolí a prezývok, pripomienky, náhodný hrdina. Po páde sa sám automaticky reštartuje.',
+          text: 'Nastaví členom prezývky podľa herných mien, rozdá roly pozícií, jedným príkazom zbiera partiu a ukazuje štatistiky hráčov z OpenDota. Funguje na akomkoľvek serveri: admin ho nastaví priamo v Discorde, po anglicky alebo rusky.',
           stack: stacks.bot,
           live: true,
+          link: links.bot,
         },
         {
           title: 'E-shop pre pražiareň kávy',
@@ -383,9 +386,10 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'Discord-бот для спільноти Dota 2',
           tag: 'Discord-бот',
-          text: 'Профілі гравців і статистика матчів з OpenDota API, пошук паті, налаштування ролей і ніків, нагадування, випадковий герой. Після збою сам автоматично перезапускається.',
+          text: 'Ставить учасникам ніки з гри, видає ролі позицій, збирає паті однією командою і показує статистику гравців з OpenDota. Працює на будь-якому сервері: адмін налаштовує його прямо в Discord, англійською чи російською.',
           stack: stacks.bot,
           live: true,
+          link: links.bot,
         },
         {
           title: 'Інтернет-магазин для обсмажувальні кави',
@@ -519,9 +523,10 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'Discord-бот для сообщества Dota 2',
           tag: 'Discord-бот',
-          text: 'Профили игроков и статистика матчей из OpenDota API, поиск пати, настройка ролей и ников, напоминания, случайный герой. После сбоя сам автоматически перезапускается.',
+          text: 'Ставит участникам ники из игры, выдаёт роли позиций, собирает пати одной командой и показывает статистику игроков из OpenDota. Работает на любом сервере: админ настраивает его прямо в Discord, на английском или русском.',
           stack: stacks.bot,
           live: true,
+          link: links.bot,
         },
         {
           title: 'Интернет-магазин для обжарщика кофе',
