@@ -43,8 +43,8 @@ const jsonLd = {
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     {/* hreflang: подсказывает Google, что это одна страница на разных языках */}
-    {langs.map((l) => <link rel="alternate" hreflang={l.code} href={new URL(l.path, site).href} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
+    {!noindex && langs.map((l) => <link rel="alternate" hreflang={l.code} href={new URL(l.path, site).href} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />}
     {/* Превью ссылки в Telegram, Discord, LinkedIn и т.д. */}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
