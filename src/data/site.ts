@@ -5,7 +5,7 @@ export const site = {
   initials: 'Y',
   city: 'Bratislava',
   contacts: {
-    email: 'zhenyshashlik@gmail.com',
+    email: 'siteflow17@gmail.com',
     telegram: 'https://t.me/shshlkoof',
     discord: 'AnyCatz',
     github: 'https://github.com/yevhenii-mazurenko',

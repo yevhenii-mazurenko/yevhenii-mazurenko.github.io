@@ -14,7 +14,7 @@ type Project = {
 
 type Dict = {
   meta: { title: string; description: string };
-  nav: { services: string; work: string; process: string; contact: string; label: string; langs: string };
+  nav: { services: string; work: string; pricing: string; process: string; contact: string; label: string; langs: string };
   hero: {
     status: string;
     title: string;
@@ -26,6 +26,16 @@ type Dict = {
   };
   services: { label: string; title: string; items: { title: string; text: string; price: string }[] };
   work: { label: string; title: string; live: string; wip: string; links: Record<'demo' | 'code' | 'channel', string>; items: Project[] };
+  // Пакеты с ценами. popular = true подсвечивает карточку
+  pricing: {
+    label: string;
+    title: string;
+    lead: string;
+    popular: string;
+    items: { name: string; price: string; text: string; features: string[]; popular?: boolean }[];
+    notes: string[];
+  };
+  faq: { label: string; title: string; items: { q: string; a: string }[] };
   why: { label: string; title: string; items: { title: string; text: string }[] };
   process: { label: string; title: string; steps: { title: string; text: string }[] };
   contact: { label: string; title: string; text: string };
@@ -62,7 +72,7 @@ export const ui: Record<Lang, Dict> = {
       description:
         'Developer in Bratislava. Fast multilingual websites, online booking, Discord and Telegram bots, AI automation. SK · UA · EN · RU.',
     },
-    nav: { services: 'Services', work: 'Work', process: 'Process', contact: 'Contact', label: 'Main navigation', langs: 'Language' },
+    nav: { services: 'Services', work: 'Work', pricing: 'Prices', process: 'Process', contact: 'Contact', label: 'Main navigation', langs: 'Language' },
     hero: {
       status: 'Taking new projects',
       title: 'Websites, bots and AI automation —',
@@ -83,22 +93,22 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'Website for your business',
           text: 'A landing page or small site in up to four languages. Looks great on a phone, loads in a second, easy to find on Google.',
-          price: 'from €300',
+          price: 'from €290',
         },
         {
           title: 'Online booking and forms',
           text: 'Clients book a time or send a request on their own, and you get it by email or Telegram. No more calls at 10 pm.',
-          price: 'from €200',
+          price: 'from €180',
         },
         {
           title: 'Discord and Telegram bots',
           text: 'Bots for communities, streamers and shops: roles, reminders, stats, auto-replies, paid features right inside Discord.',
-          price: 'from €150',
+          price: 'from €140',
         },
         {
           title: 'AI automation',
           text: 'A request comes in, lands in your spreadsheet or CRM, and AI drafts the reply. Less copy-paste, faster answers.',
-          price: 'from €250',
+          price: 'from €230',
         },
       ],
     },
@@ -165,6 +175,45 @@ export const ui: Record<Lang, Dict> = {
         },
       ],
     },
+    pricing: {
+      label: 'Prices',
+      title: 'Clear packages, fixed price',
+      lead: 'Pick a package or ask for a custom quote. You see the first screen of your site for free, before you pay anything.',
+      popular: 'Most popular',
+      items: [
+        {
+          name: 'Start',
+          price: '€290',
+          text: 'A one-page website for a small business.',
+          features: ['One page, one language', 'Looks great on phones', 'Contact buttons: phone, WhatsApp, Telegram', 'Basic SEO for Google', 'Launch in about a week', '2 rounds of changes'],
+        },
+        {
+          name: 'Business',
+          price: '€530',
+          text: 'A full website that brings clients from Google.',
+          features: ['Up to 5 pages, 2 languages', 'Google Business Profile and Maps', 'Contact form to your email', 'SEO for your city', 'Launch in 1–2 weeks', '3 rounds of changes'],
+          popular: true,
+        },
+        {
+          name: 'Business + booking',
+          price: '€710',
+          text: 'Everything in Business, plus clients book online.',
+          features: ['Everything in Business', 'Online booking (Bookio, Reservio or custom)', 'Booking alerts to email or Telegram', '1 month of free small fixes after launch'],
+        },
+      ],
+      notes: ['Free first-screen design before you pay', '50% upfront, 50% at launch', 'Extra language +€50', 'Domain about €10–15 a year, paid by you directly'],
+    },
+    faq: {
+      label: 'FAQ',
+      title: 'Common questions',
+      items: [
+        { q: 'How long does a website take?', a: 'A one-page site takes about a week, a bigger site 1–2 weeks. What speeds it up most is getting your texts and photos early.' },
+        { q: 'What do I pay besides the package?', a: 'Only the domain, about €10–15 a year, registered in your name. Hosting for sites like this is usually free. No hidden monthly fees.' },
+        { q: "What if I don't like the design?", a: 'You see the first screen for free before paying anything. After that there are rounds of changes at every step, so there are no surprises at the end.' },
+        { q: 'Can I change the texts myself later?', a: 'Yes. I show you how to update texts and prices. Or just message me: a small edit takes a few minutes.' },
+        { q: 'Do you only work in Slovakia?', a: 'No. I work online with clients across Europe and beyond, in Slovak, Ukrainian, English or Russian.' },
+      ],
+    },
     why: {
       label: 'Why me',
       title: 'Working with me is simple',
@@ -199,7 +248,7 @@ export const ui: Record<Lang, Dict> = {
       description:
         'Vývojár v Bratislave. Rýchle viacjazyčné weby, online rezervácie, Discord a Telegram boty, AI automatizácia. SK · UA · EN · RU.',
     },
-    nav: { services: 'Služby', work: 'Práce', process: 'Postup', contact: 'Kontakt', label: 'Hlavná navigácia', langs: 'Jazyk' },
+    nav: { services: 'Služby', work: 'Práce', pricing: 'Cenník', process: 'Postup', contact: 'Kontakt', label: 'Hlavná navigácia', langs: 'Jazyk' },
     hero: {
       status: 'Prijímam nové projekty',
       title: 'Weby, boty a AI automatizácia —',
@@ -220,22 +269,22 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'Web pre vašu firmu',
           text: 'Landing page alebo menší web až v štyroch jazykoch. Pekný na mobile, načíta sa za sekundu, ľahko sa nájde na Googli.',
-          price: 'od 300 €',
+          price: 'od 290 €',
         },
         {
           title: 'Online rezervácie a formuláre',
           text: 'Zákazníci si sami rezervujú termín alebo pošlú dopyt a vy ho dostanete na e-mail alebo do Telegramu. Žiadne telefonáty o desiatej večer.',
-          price: 'od 200 €',
+          price: 'od 180 €',
         },
         {
           title: 'Discord a Telegram boty',
           text: 'Boty pre komunity, streamerov a obchody: roly, pripomienky, štatistiky, automatické odpovede, platené funkcie priamo v Discorde.',
-          price: 'od 150 €',
+          price: 'od 140 €',
         },
         {
           title: 'AI automatizácia',
           text: 'Príde dopyt, uloží sa do tabuľky alebo CRM a AI pripraví návrh odpovede. Menej kopírovania, rýchlejšie odpovede.',
-          price: 'od 250 €',
+          price: 'od 230 €',
         },
       ],
     },
@@ -302,6 +351,45 @@ export const ui: Record<Lang, Dict> = {
         },
       ],
     },
+    pricing: {
+      label: 'Cenník',
+      title: 'Jasné balíky, pevná cena',
+      lead: 'Vyberte si balík alebo si vypýtajte cenu na mieru. Prvú obrazovku webu uvidíte zadarmo ešte pred platbou.',
+      popular: 'Najčastejšia voľba',
+      items: [
+        {
+          name: 'Štart',
+          price: '290 €',
+          text: 'Jednostránkový web pre malú firmu.',
+          features: ['Jedna stránka, jeden jazyk', 'Pekný na mobile', 'Tlačidlá: telefón, WhatsApp, Telegram', 'Základné SEO pre Google', 'Spustenie približne za týždeň', '2 kolá úprav'],
+        },
+        {
+          name: 'Biznis',
+          price: '530 €',
+          text: 'Plnohodnotný web, ktorý privádza zákazníkov z Googlu.',
+          features: ['Až 5 stránok, 2 jazyky', 'Profil v Google Business a Mapách', 'Kontaktný formulár na váš e-mail', 'SEO pre vaše mesto', 'Spustenie za 1–2 týždne', '3 kolá úprav'],
+          popular: true,
+        },
+        {
+          name: 'Biznis + rezervácie',
+          price: '710 €',
+          text: 'Všetko z balíka Biznis a k tomu online rezervácie.',
+          features: ['Všetko z balíka Biznis', 'Online rezervácie (Bookio, Reservio alebo na mieru)', 'Upozornenia na rezervácie e-mailom alebo do Telegramu', '1 mesiac drobných úprav po spustení zadarmo'],
+        },
+      ],
+      notes: ['Návrh prvej obrazovky zadarmo pred platbou', '50 % vopred, 50 % pri spustení', 'Ďalší jazyk +50 €', 'Doména približne 10–15 € ročne, platíte ju priamo'],
+    },
+    faq: {
+      label: 'Otázky',
+      title: 'Časté otázky',
+      items: [
+        { q: 'Ako dlho trvá výroba webu?', a: 'Jednostránkový web približne týždeň, väčší web 1–2 týždne. Najviac to urýchli, keď mi včas pošlete texty a fotky.' },
+        { q: 'Čo platím okrem balíka?', a: 'Iba doménu, približne 10–15 € ročne, registrovanú na vaše meno. Hosting je pri takýchto weboch zvyčajne zadarmo. Žiadne skryté mesačné poplatky.' },
+        { q: 'Čo ak sa mi dizajn nebude páčiť?', a: 'Prvú obrazovku uvidíte zadarmo ešte pred platbou. Potom sú v každom kroku kolá úprav, takže na konci žiadne prekvapenia.' },
+        { q: 'Môžem neskôr meniť texty sám?', a: 'Áno. Ukážem vám, ako upraviť texty a ceny. Alebo mi jednoducho napíšte: drobná úprava zaberie pár minút.' },
+        { q: 'Pracujete len na Slovensku?', a: 'Nie. Pracujem online s klientmi z celej Európy aj mimo nej, po slovensky, ukrajinsky, anglicky alebo rusky.' },
+      ],
+    },
     why: {
       label: 'Prečo ja',
       title: 'Spolupráca so mnou je jednoduchá',
@@ -336,7 +424,7 @@ export const ui: Record<Lang, Dict> = {
       description:
         'Розробник у Братиславі. Швидкі багатомовні сайти, онлайн-запис, боти для Discord і Telegram, AI-автоматизація. SK · UA · EN · RU.',
     },
-    nav: { services: 'Послуги', work: 'Роботи', process: 'Процес', contact: 'Контакт', label: 'Головна навігація', langs: 'Мова' },
+    nav: { services: 'Послуги', work: 'Роботи', pricing: 'Ціни', process: 'Процес', contact: 'Контакт', label: 'Головна навігація', langs: 'Мова' },
     hero: {
       status: 'Беру нові проєкти',
       title: 'Сайти, боти та AI-автоматизація —',
@@ -357,22 +445,22 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'Сайт для вашого бізнесу',
           text: 'Лендинг або невеликий сайт до чотирьох мов. Гарний на телефоні, завантажується за секунду, легко знаходиться в Google.',
-          price: 'від 300 €',
+          price: 'від 290 €',
         },
         {
           title: 'Онлайн-запис і форми',
           text: 'Клієнти самі записуються на час або залишають заявку, а ви отримуєте її на пошту чи в Telegram. Більше жодних дзвінків о десятій вечора.',
-          price: 'від 200 €',
+          price: 'від 180 €',
         },
         {
           title: 'Боти для Discord і Telegram',
           text: 'Боти для спільнот, стрімерів і магазинів: ролі, нагадування, статистика, автовідповіді, платні функції прямо в Discord.',
-          price: 'від 150 €',
+          price: 'від 140 €',
         },
         {
           title: 'AI-автоматизація',
           text: 'Надходить заявка, потрапляє в таблицю чи CRM, а AI готує чернетку відповіді. Менше копіювання, швидші відповіді.',
-          price: 'від 250 €',
+          price: 'від 230 €',
         },
       ],
     },
@@ -439,6 +527,45 @@ export const ui: Record<Lang, Dict> = {
         },
       ],
     },
+    pricing: {
+      label: 'Ціни',
+      title: 'Зрозумілі пакети, фіксована ціна',
+      lead: 'Оберіть пакет або попросіть ціну під ваш проєкт. Перший екран сайту ви побачите безкоштовно ще до оплати.',
+      popular: 'Найчастіше обирають',
+      items: [
+        {
+          name: 'Старт',
+          price: '290 €',
+          text: 'Односторінковий сайт для малого бізнесу.',
+          features: ['Одна сторінка, одна мова', 'Гарний на телефоні', 'Кнопки зв’язку: телефон, WhatsApp, Telegram', 'Базове SEO для Google', 'Запуск приблизно за тиждень', '2 раунди правок'],
+        },
+        {
+          name: 'Бізнес',
+          price: '530 €',
+          text: 'Повноцінний сайт, що приводить клієнтів із Google.',
+          features: ['До 5 сторінок, 2 мови', 'Профіль Google Business і Карти', 'Форма заявки на вашу пошту', 'SEO під ваше місто', 'Запуск за 1–2 тижні', '3 раунди правок'],
+          popular: true,
+        },
+        {
+          name: 'Бізнес + запис',
+          price: '710 €',
+          text: 'Усе з пакета «Бізнес», а ще онлайн-запис клієнтів.',
+          features: ['Усе з пакета «Бізнес»', 'Онлайн-запис (Bookio, Reservio або власний)', 'Сповіщення про записи на пошту чи в Telegram', '1 місяць дрібних правок після запуску безкоштовно'],
+        },
+      ],
+      notes: ['Безкоштовний макет першого екрана до оплати', '50 % наперед, 50 % при запуску', 'Додаткова мова +50 €', 'Домен близько 10–15 € на рік, оплачуєте напряму'],
+    },
+    faq: {
+      label: 'Питання',
+      title: 'Часті питання',
+      items: [
+        { q: 'Скільки часу займає сайт?', a: 'Односторінковий сайт приблизно тиждень, більший 1–2 тижні. Найбільше прискорює, коли ви вчасно надсилаєте тексти й фото.' },
+        { q: 'Що я плачу, крім пакета?', a: 'Лише домен, приблизно 10–15 € на рік, зареєстрований на ваше ім’я. Хостинг для таких сайтів зазвичай безкоштовний. Жодних прихованих щомісячних платежів.' },
+        { q: 'А якщо дизайн не сподобається?', a: 'Перший екран ви побачите безкоштовно ще до оплати. Далі на кожному кроці є раунди правок, тож наприкінці жодних сюрпризів.' },
+        { q: 'Чи зможу я потім сам змінювати тексти?', a: 'Так. Покажу, як змінювати тексти й ціни. Або просто напишіть мені: дрібна правка займає кілька хвилин.' },
+        { q: 'Ви працюєте лише у Словаччині?', a: 'Ні. Працюю онлайн із клієнтами з усієї Європи й не тільки, словацькою, українською, англійською або російською.' },
+      ],
+    },
     why: {
       label: 'Чому я',
       title: 'Працювати зі мною просто',
@@ -473,7 +600,7 @@ export const ui: Record<Lang, Dict> = {
       description:
         'Разработчик в Братиславе. Быстрые многоязычные сайты, онлайн-запись, боты для Discord и Telegram, AI-автоматизация. SK · UA · EN · RU.',
     },
-    nav: { services: 'Услуги', work: 'Работы', process: 'Процесс', contact: 'Контакт', label: 'Основная навигация', langs: 'Язык' },
+    nav: { services: 'Услуги', work: 'Работы', pricing: 'Цены', process: 'Процесс', contact: 'Контакт', label: 'Основная навигация', langs: 'Язык' },
     hero: {
       status: 'Беру новые проекты',
       title: 'Сайты, боты и AI-автоматизация —',
@@ -494,22 +621,22 @@ export const ui: Record<Lang, Dict> = {
         {
           title: 'Сайт для вашего бизнеса',
           text: 'Лендинг или небольшой сайт до четырёх языков. Хорошо выглядит на телефоне, загружается за секунду, легко находится в Google.',
-          price: 'от 300 €',
+          price: 'от 290 €',
         },
         {
           title: 'Онлайн-запись и формы',
           text: 'Клиенты сами записываются на время или оставляют заявку, а вы получаете её на почту или в Telegram. Больше никаких звонков в десять вечера.',
-          price: 'от 200 €',
+          price: 'от 180 €',
         },
         {
           title: 'Боты для Discord и Telegram',
           text: 'Боты для сообществ, стримеров и магазинов: роли, напоминания, статистика, автоответы, платные функции прямо в Discord.',
-          price: 'от 150 €',
+          price: 'от 140 €',
         },
         {
           title: 'AI-автоматизация',
           text: 'Приходит заявка, попадает в таблицу или CRM, а AI готовит черновик ответа. Меньше копипаста, быстрее ответы.',
-          price: 'от 250 €',
+          price: 'от 230 €',
         },
       ],
     },
@@ -574,6 +701,45 @@ export const ui: Record<Lang, Dict> = {
           stack: stacks.booking,
           live: false,
         },
+      ],
+    },
+    pricing: {
+      label: 'Цены',
+      title: 'Понятные пакеты, фиксированная цена',
+      lead: 'Выберите пакет или попросите цену под ваш проект. Первый экран сайта вы увидите бесплатно ещё до оплаты.',
+      popular: 'Чаще всего выбирают',
+      items: [
+        {
+          name: 'Старт',
+          price: '290 €',
+          text: 'Одностраничный сайт для малого бизнеса.',
+          features: ['Одна страница, один язык', 'Хорошо выглядит на телефоне', 'Кнопки связи: телефон, WhatsApp, Telegram', 'Базовое SEO для Google', 'Запуск примерно за неделю', '2 раунда правок'],
+        },
+        {
+          name: 'Бизнес',
+          price: '530 €',
+          text: 'Полноценный сайт, который приводит клиентов из Google.',
+          features: ['До 5 страниц, 2 языка', 'Профиль Google Business и Карты', 'Форма заявки на вашу почту', 'SEO под ваш город', 'Запуск за 1–2 недели', '3 раунда правок'],
+          popular: true,
+        },
+        {
+          name: 'Бизнес + запись',
+          price: '710 €',
+          text: 'Всё из пакета «Бизнес», плюс онлайн-запись клиентов.',
+          features: ['Всё из пакета «Бизнес»', 'Онлайн-запись (Bookio, Reservio или своя)', 'Уведомления о записях на почту или в Telegram', '1 месяц мелких правок после запуска бесплатно'],
+        },
+      ],
+      notes: ['Бесплатный макет первого экрана до оплаты', '50 % вперёд, 50 % при запуске', 'Дополнительный язык +50 €', 'Домен около 10–15 € в год, оплачиваете напрямую'],
+    },
+    faq: {
+      label: 'Вопросы',
+      title: 'Частые вопросы',
+      items: [
+        { q: 'Сколько времени занимает сайт?', a: 'Одностраничный сайт примерно неделю, сайт побольше 1–2 недели. Сильнее всего ускоряет, когда вы вовремя присылаете тексты и фото.' },
+        { q: 'Что я плачу кроме пакета?', a: 'Только домен, около 10–15 € в год, оформленный на ваше имя. Хостинг для таких сайтов обычно бесплатный. Никаких скрытых ежемесячных платежей.' },
+        { q: 'А если дизайн не понравится?', a: 'Первый экран вы увидите бесплатно ещё до оплаты. Дальше на каждом шаге есть раунды правок, так что в конце никаких сюрпризов.' },
+        { q: 'Смогу ли я потом сам менять тексты?', a: 'Да. Покажу, как менять тексты и цены. Или просто напишите мне: мелкая правка занимает пару минут.' },
+        { q: 'Вы работаете только в Словакии?', a: 'Нет. Работаю онлайн с клиентами со всей Европы и не только, на словацком, украинском, английском или русском.' },
       ],
     },
     why: {
