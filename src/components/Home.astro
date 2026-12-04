@@ -296,12 +296,20 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
     border-radius: 999px;
   }
   .langs a {
+    position: relative;
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 13px;
     font-weight: 600;
     color: var(--muted);
     text-decoration: none;
+  }
+  /* Невидимая зона нажатия: кнопка выглядит так же, но по высоте ловит палец (~45 px) */
+  .langs a::after,
+  .project__link::after {
+    content: '';
+    position: absolute;
+    inset: -9px 0;
   }
   .langs a:hover {
     color: var(--text);
@@ -556,6 +564,8 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
     color: var(--muted);
   }
   .project__link {
+    position: relative;
+    align-self: flex-start;
     font-weight: 600;
     color: var(--accent);
     text-decoration: none;
