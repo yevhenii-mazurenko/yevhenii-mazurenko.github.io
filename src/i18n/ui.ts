@@ -46,7 +46,7 @@ const stacks = {
   bot: ['Python', 'discord.py', 'SQLite', 'OpenDota API'],
   shorts: ['Python', 'ffmpeg', 'TTS', 'Whisper'],
   tiktok: ['Python', 'ffmpeg', 'TTS', 'AI images'],
-  booking: ['Astro', 'Telegram Bot API', 'Vercel'],
+  salon: ['HTML', 'CSS', 'GitHub Pages'],
   woo: ['WordPress', 'WooCommerce', 'PHP', 'Python'],
   scraper: ['Python', 'requests', 'BeautifulSoup', 'openpyxl'],
   shortsMaker: ['Python', 'faster-whisper', 'ffmpeg'],
@@ -56,6 +56,7 @@ const stacks = {
 const repo = 'https://github.com/yevhenii-mazurenko/portfolio/tree/main';
 const links = {
   bot: { kind: 'code', href: 'https://github.com/yevhenii-mazurenko/dota-discord-bot' },
+  salon: { kind: 'demo', href: 'https://yevhenii-mazurenko.github.io/salon-demo/' },
   woo: {
     kind: 'demo',
     href: 'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/yevhenii-mazurenko/portfolio/main/woo-demo/dist/blueprint.json',
@@ -82,7 +83,7 @@ export const ui: Record<Lang, Dict> = {
       cta2: 'See my work',
       facts: [
         ['4', 'languages I work in'],
-        ['6', 'working projects'],
+        ['7', 'working projects'],
         ['1–2 wk', 'typical website launch'],
       ],
     },
@@ -128,6 +129,14 @@ export const ui: Record<Lang, Dict> = {
           link: links.bot,
         },
         {
+          title: 'Salon website with online booking',
+          tag: 'Website demo',
+          text: 'Concept site for a fictional Bratislava salon “Lumi Studio”: price list, booking flow (service → day → time) designed for phones, reviews, map and opening hours. One fast HTML/CSS page, no templates. Real booking connects to Bookio, Reservio, Fresha or a custom widget.',
+          stack: stacks.salon,
+          live: true,
+          link: links.salon,
+        },
+        {
           title: 'Online store for a coffee roastery',
           tag: 'WooCommerce store',
           text: 'Demo shop “Lumo Roastery” for Slovakia and Czechia: a custom child theme and my own plugin (grind choice saved to the order, free-shipping progress bar, “ships today” countdown), EUR prices, SK/CZ shipping, a 12-product catalog. Opens right in your browser (the first load takes about 30 seconds).',
@@ -165,13 +174,6 @@ export const ui: Record<Lang, Dict> = {
           text: 'Turns short stories in Slovak into vertical videos: voice-over, generated images and captions, rendered in one command.',
           stack: stacks.tiktok,
           live: true,
-        },
-        {
-          title: 'Booking site for a local salon',
-          tag: 'Demo project',
-          text: 'A multilingual site (SK / UA / EN) with online booking and an instant Telegram notification for the owner.',
-          stack: stacks.booking,
-          live: false,
         },
       ],
     },
@@ -258,7 +260,7 @@ export const ui: Record<Lang, Dict> = {
       cta2: 'Pozrieť práce',
       facts: [
         ['4', 'jazyky, v ktorých pracujem'],
-        ['6', 'fungujúcich projektov'],
+        ['7', 'fungujúcich projektov'],
         ['1–2 týždne', 'bežné spustenie webu'],
       ],
     },
@@ -304,6 +306,14 @@ export const ui: Record<Lang, Dict> = {
           link: links.bot,
         },
         {
+          title: 'Web salónu s online rezerváciou',
+          tag: 'Demo webu',
+          text: 'Koncept webu pre vymyslený bratislavský salón „Lumi Studio“: cenník, rezervácia (služba → deň → čas) navrhnutá pre mobil, recenzie, mapa a otváracie hodiny. Rýchla stránka v HTML/CSS bez šablón. Skutočnú rezerváciu napojím na Bookio, Reservio, Fresha alebo vlastný widget.',
+          stack: stacks.salon,
+          live: true,
+          link: links.salon,
+        },
+        {
           title: 'E-shop pre pražiareň kávy',
           tag: 'WooCommerce e-shop',
           text: 'Demo obchod „Lumo Roastery“ pre Slovensko a Česko: vlastná child téma a môj plugin (výber mletia sa uloží do objednávky, ukazovateľ dopravy zadarmo, odpočet „odošleme ešte dnes“), ceny v eurách, doprava SK/CZ, katalóg 12 produktov. Otvára sa priamo v prehliadači (prvé načítanie trvá asi 30 sekúnd).',
@@ -341,13 +351,6 @@ export const ui: Record<Lang, Dict> = {
           text: 'Z krátkych príbehov v slovenčine robí vertikálne videá: hlas, generované obrázky a titulky, všetko jedným príkazom.',
           stack: stacks.tiktok,
           live: true,
-        },
-        {
-          title: 'Rezervačný web pre miestny salón',
-          tag: 'Demo projekt',
-          text: 'Viacjazyčný web (SK / UA / EN) s online rezerváciou a okamžitou notifikáciou majiteľovi do Telegramu.',
-          stack: stacks.booking,
-          live: false,
         },
       ],
     },
@@ -434,7 +437,7 @@ export const ui: Record<Lang, Dict> = {
       cta2: 'Подивитися роботи',
       facts: [
         ['4', 'мови, якими працюю'],
-        ['6', 'робочих проєктів'],
+        ['7', 'робочих проєктів'],
         ['1–2 тиж.', 'звичайний запуск сайту'],
       ],
     },
@@ -480,6 +483,14 @@ export const ui: Record<Lang, Dict> = {
           link: links.bot,
         },
         {
+          title: 'Сайт салону з онлайн-записом',
+          tag: 'Демо сайту',
+          text: 'Концепт сайту для вигаданого братиславського салону «Lumi Studio»: прайс, запис (послуга → день → час), зручний на телефоні, відгуки, мапа й години роботи. Швидка сторінка на HTML/CSS без шаблонів. Справжній запис підключаю через Bookio, Reservio, Fresha або власний віджет.',
+          stack: stacks.salon,
+          live: true,
+          link: links.salon,
+        },
+        {
           title: 'Інтернет-магазин для обсмажувальні кави',
           tag: 'Магазин на WooCommerce',
           text: 'Демо-магазин «Lumo Roastery» для Словаччини та Чехії: власна дочірня тема і мій плагін (вибір помелу зберігається в замовленні, шкала до безкоштовної доставки, відлік «відправимо сьогодні»), ціни в євро, доставка SK/CZ, каталог із 12 товарів. Відкривається прямо в браузері (перше завантаження триває близько 30 секунд).',
@@ -517,13 +528,6 @@ export const ui: Record<Lang, Dict> = {
           text: 'Перетворює короткі історії словацькою на вертикальні відео: озвучення, згенеровані картинки та субтитри однією командою.',
           stack: stacks.tiktok,
           live: true,
-        },
-        {
-          title: 'Сайт із записом для місцевого салону',
-          tag: 'Демо-проєкт',
-          text: 'Багатомовний сайт (SK / UA / EN) з онлайн-записом і миттєвим сповіщенням власнику в Telegram.',
-          stack: stacks.booking,
-          live: false,
         },
       ],
     },
@@ -610,7 +614,7 @@ export const ui: Record<Lang, Dict> = {
       cta2: 'Посмотреть работы',
       facts: [
         ['4', 'языка, на которых работаю'],
-        ['6', 'рабочих проектов'],
+        ['7', 'рабочих проектов'],
         ['1–2 нед.', 'обычный запуск сайта'],
       ],
     },
@@ -656,6 +660,14 @@ export const ui: Record<Lang, Dict> = {
           link: links.bot,
         },
         {
+          title: 'Сайт салона с онлайн-записью',
+          tag: 'Демо сайта',
+          text: 'Концепт сайта для выдуманного братиславского салона «Lumi Studio»: прайс, запись (услуга → день → время), удобная на телефоне, отзывы, карта и часы работы. Быстрая страница на HTML/CSS без шаблонов. Настоящую запись подключаю через Bookio, Reservio, Fresha или собственный виджет.',
+          stack: stacks.salon,
+          live: true,
+          link: links.salon,
+        },
+        {
           title: 'Интернет-магазин для обжарщика кофе',
           tag: 'Магазин на WooCommerce',
           text: 'Демо-магазин «Lumo Roastery» для Словакии и Чехии: своя дочерняя тема и мой плагин (выбор помола сохраняется в заказе, шкала до бесплатной доставки, отсчёт «отправим сегодня»), цены в евро, доставка SK/CZ, каталог из 12 товаров. Открывается прямо в браузере (первая загрузка занимает около 30 секунд).',
@@ -693,13 +705,6 @@ export const ui: Record<Lang, Dict> = {
           text: 'Превращает короткие истории на словацком в вертикальные видео: озвучка, сгенерированные картинки и субтитры одной командой.',
           stack: stacks.tiktok,
           live: true,
-        },
-        {
-          title: 'Сайт с записью для местного салона',
-          tag: 'Демо-проект',
-          text: 'Многоязычный сайт (SK / UA / EN) с онлайн-записью и мгновенным уведомлением владельцу в Telegram.',
-          stack: stacks.booking,
-          live: false,
         },
       ],
     },
