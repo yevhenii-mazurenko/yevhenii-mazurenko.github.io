@@ -47,6 +47,7 @@ const stacks = {
   shorts: ['Python', 'ffmpeg', 'TTS', 'Whisper'],
   tiktok: ['Python', 'ffmpeg', 'TTS', 'AI images'],
   salon: ['HTML', 'CSS', 'GitHub Pages'],
+  autoservis: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
   woo: ['WordPress', 'WooCommerce', 'PHP', 'Python'],
   scraper: ['Python', 'requests', 'BeautifulSoup', 'openpyxl'],
   shortsMaker: ['Python', 'faster-whisper', 'ffmpeg'],
@@ -57,6 +58,7 @@ const repo = 'https://github.com/yevhenii-mazurenko/portfolio/tree/main';
 const links = {
   bot: { kind: 'code', href: 'https://github.com/yevhenii-mazurenko/dota-discord-bot' },
   salon: { kind: 'demo', href: 'https://yevhenii-mazurenko.github.io/salon-demo/' },
+  autoservis: { kind: 'demo', href: 'https://yevhenii-mazurenko.github.io/autoservis-demo/' },
   woo: {
     kind: 'demo',
     href: 'https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/yevhenii-mazurenko/portfolio/main/woo-demo/dist/blueprint.json',
@@ -83,7 +85,7 @@ export const ui: Record<Lang, Dict> = {
       cta2: 'See my work',
       facts: [
         ['4', 'languages for your site'],
-        ['7', 'working projects'],
+        ['8', 'working projects'],
         ['1–2 wk', 'typical website launch'],
       ],
     },
@@ -135,6 +137,14 @@ export const ui: Record<Lang, Dict> = {
           stack: stacks.salon,
           live: true,
           link: links.salon,
+        },
+        {
+          title: 'Car service website with a price estimator',
+          tag: 'Website demo',
+          text: 'Demo site for a fictional Bratislava car service “Dielňa 21”: clients pick a service and car type, see an estimated price in seconds and book a slot with their phone or WhatsApp. A sticky call button on phones, four languages, custom line icons. One HTML page, no frameworks.',
+          stack: stacks.autoservis,
+          live: true,
+          link: links.autoservis,
         },
         {
           title: 'Online store for a coffee roastery',
@@ -260,7 +270,7 @@ export const ui: Record<Lang, Dict> = {
       cta2: 'Pozrieť práce',
       facts: [
         ['4', 'jazyky pre váš web'],
-        ['7', 'fungujúcich projektov'],
+        ['8', 'fungujúcich projektov'],
         ['1–2 týždne', 'bežné spustenie webu'],
       ],
     },
@@ -312,6 +322,14 @@ export const ui: Record<Lang, Dict> = {
           stack: stacks.salon,
           live: true,
           link: links.salon,
+        },
+        {
+          title: 'Web autoservisu s odhadom ceny',
+          tag: 'Demo webu',
+          text: 'Ukážka webu fiktívneho bratislavského autoservisu „Dielňa 21“: klient vyberie službu a typ auta, za pár sekúnd vidí orientačnú cenu a objedná sa cez telefón alebo WhatsApp. Na mobile pevné tlačidlo na zavolanie, štyri jazyky, vlastné ikony. Jedna HTML stránka bez frameworkov.',
+          stack: stacks.autoservis,
+          live: true,
+          link: links.autoservis,
         },
         {
           title: 'E-shop pre pražiareň kávy',
@@ -437,7 +455,7 @@ export const ui: Record<Lang, Dict> = {
       cta2: 'Подивитися роботи',
       facts: [
         ['4', 'мови для вашого сайту'],
-        ['7', 'робочих проєктів'],
+        ['8', 'робочих проєктів'],
         ['1–2 тиж.', 'звичайний запуск сайту'],
       ],
     },
@@ -489,6 +507,14 @@ export const ui: Record<Lang, Dict> = {
           stack: stacks.salon,
           live: true,
           link: links.salon,
+        },
+        {
+          title: 'Сайт автосервісу з калькулятором ціни',
+          tag: 'Демо сайту',
+          text: 'Демо для вигаданого братиславського автосервісу «Dielňa 21»: клієнт обирає послугу й тип авто, за кілька секунд бачить орієнтовну ціну й записується з телефоном або WhatsApp. На телефоні закріплена кнопка дзвінка, чотири мови, власні іконки. Одна HTML-сторінка без фреймворків.',
+          stack: stacks.autoservis,
+          live: true,
+          link: links.autoservis,
         },
         {
           title: 'Інтернет-магазин для обсмажувальні кави',
@@ -614,7 +640,7 @@ export const ui: Record<Lang, Dict> = {
       cta2: 'Посмотреть работы',
       facts: [
         ['4', 'языка для вашего сайта'],
-        ['7', 'рабочих проектов'],
+        ['8', 'рабочих проектов'],
         ['1–2 нед.', 'обычный запуск сайта'],
       ],
     },
@@ -666,6 +692,14 @@ export const ui: Record<Lang, Dict> = {
           stack: stacks.salon,
           live: true,
           link: links.salon,
+        },
+        {
+          title: 'Сайт автосервиса с калькулятором цены',
+          tag: 'Демо сайта',
+          text: 'Демо для вымышленного братиславского автосервиса «Dielňa 21»: клиент выбирает услугу и тип авто, за пару секунд видит ориентировочную цену и записывается с телефоном или WhatsApp. На телефоне закреплена кнопка звонка, четыре языка, собственные иконки. Одна HTML-страница без фреймворков.',
+          stack: stacks.autoservis,
+          live: true,
+          link: links.autoservis,
         },
         {
           title: 'Интернет-магазин для обжарщика кофе',
