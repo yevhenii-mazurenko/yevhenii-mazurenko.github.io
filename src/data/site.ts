@@ -6,6 +6,7 @@ export const site = {
   city: 'Bratislava',
   contacts: {
     email: 'siteflow17@gmail.com',
+    whatsapp: '421952523996', // номер без + и пробелов, для ссылки wa.me
     telegram: 'https://t.me/shshlkoof',
     discord: 'AnyCatz',
     github: 'https://github.com/yevhenii-mazurenko',

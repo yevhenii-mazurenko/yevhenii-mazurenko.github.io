@@ -38,7 +38,7 @@ type Dict = {
   faq: { label: string; title: string; items: { q: string; a: string }[] };
   why: { label: string; title: string; items: { title: string; text: string }[] };
   process: { label: string; title: string; steps: { title: string; text: string }[] };
-  contact: { label: string; title: string; text: string };
+  contact: { label: string; title: string; text: string; waText: string; waFloat: string };
   footer: string;
 };
 
@@ -250,6 +250,8 @@ export const ui: Record<Lang, Dict> = {
       label: 'Contact',
       title: "Have a project? Let's talk.",
       text: 'Write in any of the four languages. I usually reply within a day.',
+      waText: "Hi Yevhenii, I'd like to discuss a website.",
+      waFloat: 'Write on WhatsApp',
     },
     footer: 'Built with Astro. Hosted on GitHub Pages.',
   },
@@ -435,6 +437,8 @@ export const ui: Record<Lang, Dict> = {
       label: 'Kontakt',
       title: 'Máte projekt? Poďme sa porozprávať.',
       text: 'Napíšte v ktoromkoľvek zo štyroch jazykov. Zvyčajne odpovedám do jedného dňa.',
+      waText: 'Dobrý deň, mám záujem o web. Môžeme sa porozprávať?',
+      waFloat: 'Napísať na WhatsApp',
     },
     footer: 'Postavené na Astro. Hosting GitHub Pages.',
   },
@@ -620,6 +624,8 @@ export const ui: Record<Lang, Dict> = {
       label: 'Контакт',
       title: 'Є проєкт? Поговорімо.',
       text: 'Пишіть будь-якою з чотирьох мов. Зазвичай відповідаю протягом дня.',
+      waText: 'Привіт! Хочу обговорити сайт.',
+      waFloat: 'Написати у WhatsApp',
     },
     footer: 'Зроблено на Astro. Хостинг GitHub Pages.',
   },
@@ -805,6 +811,8 @@ export const ui: Record<Lang, Dict> = {
       label: 'Контакт',
       title: 'Есть проект? Давайте обсудим.',
       text: 'Пишите на любом из четырёх языков. Обычно отвечаю в течение дня.',
+      waText: 'Привет! Хочу обсудить сайт.',
+      waFloat: 'Написать в WhatsApp',
     },
     footer: 'Сделано на Astro. Хостинг GitHub Pages.',
   },
