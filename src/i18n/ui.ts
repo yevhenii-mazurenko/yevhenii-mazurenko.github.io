@@ -71,9 +71,9 @@ const links = {
 export const ui: Record<Lang, Dict> = {
   en: {
     meta: {
-      title: 'Websites, bots and AI automation for small business',
+      title: 'Websites, online booking and bots for small business in Bratislava',
       description:
-        'Developer in Bratislava. Fast multilingual websites, online booking, Discord and Telegram bots, AI automation. SK · UA · EN · RU.',
+        'Websites from €290 for salons, services and small shops in Bratislava. Online booking, Discord and Telegram bots, AI automation. Free first-screen design. SK · UA · EN · RU.',
     },
     nav: { services: 'Services', work: 'Work', pricing: 'Prices', process: 'Process', contact: 'Contact', label: 'Main navigation', langs: 'Language' },
     hero: {
@@ -258,9 +258,9 @@ export const ui: Record<Lang, Dict> = {
 
   sk: {
     meta: {
-      title: 'Weby, boty a AI automatizácia pre malé firmy',
+      title: 'Tvorba webov a online rezervácií pre malé firmy v Bratislave',
       description:
-        'Vývojár v Bratislave. Rýchle viacjazyčné weby, online rezervácie, Discord a Telegram boty, AI automatizácia. SK · UA · EN · RU.',
+        'Web pre salón, servis či malú firmu v Bratislave od 290 €. Online rezervácie, Discord a Telegram boty, AI automatizácia. Návrh prvej obrazovky zadarmo. SK · UA · EN · RU.',
     },
     nav: { services: 'Služby', work: 'Práce', pricing: 'Cenník', process: 'Postup', contact: 'Kontakt', label: 'Hlavná navigácia', langs: 'Jazyk' },
     hero: {
@@ -445,9 +445,9 @@ export const ui: Record<Lang, Dict> = {
 
   uk: {
     meta: {
-      title: 'Сайти, боти та AI-автоматизація для малого бізнесу',
+      title: 'Сайти, онлайн-запис і боти для малого бізнесу в Братиславі',
       description:
-        'Розробник у Братиславі. Швидкі багатомовні сайти, онлайн-запис, боти для Discord і Telegram, AI-автоматизація. SK · UA · EN · RU.',
+        'Сайт для салону, сервісу чи малого бізнесу в Братиславі від 290 €. Онлайн-запис, боти для Discord і Telegram, AI-автоматизація. Перший екран безкоштовно. SK · UA · EN · RU.',
     },
     nav: { services: 'Послуги', work: 'Роботи', pricing: 'Ціни', process: 'Процес', contact: 'Контакт', label: 'Головна навігація', langs: 'Мова' },
     hero: {
@@ -632,9 +632,9 @@ export const ui: Record<Lang, Dict> = {
 
   ru: {
     meta: {
-      title: 'Сайты, боты и AI-автоматизация для малого бизнеса',
+      title: 'Сайты, онлайн-запись и боты для малого бизнеса в Братиславе',
       description:
-        'Разработчик в Братиславе. Быстрые многоязычные сайты, онлайн-запись, боты для Discord и Telegram, AI-автоматизация. SK · UA · EN · RU.',
+        'Сайт для салона, сервиса или малого бизнеса в Братиславе от 290 €. Онлайн-запись, боты для Discord и Telegram, AI-автоматизация. Первый экран бесплатно. SK · UA · EN · RU.',
     },
     nav: { services: 'Услуги', work: 'Работы', pricing: 'Цены', process: 'Процесс', contact: 'Контакт', label: 'Основная навигация', langs: 'Язык' },
     hero: {
