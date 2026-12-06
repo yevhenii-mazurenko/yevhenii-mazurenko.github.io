@@ -29,6 +29,7 @@ const schema = [
     areaServed: [{ '@type': 'City', name: 'Bratislava' }, { '@type': 'Country', name: 'Slovakia' }],
     address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' },
     priceRange: '€290–€710',
+    image: new URL('/og-image.png', Astro.site).href,
     makesOffer: t.pricing.items.map((p) => ({
       '@type': 'Offer',
       name: p.name,
