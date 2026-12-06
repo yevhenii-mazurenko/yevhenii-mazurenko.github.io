@@ -271,6 +271,7 @@ const schema = [
 
   <footer class="footer wrap">
     <p>© {year} {site.name} · {site.city}</p>
+    {lang === 'sk' && <a class="footer__link" href="/sk/blog/kolko-stoji-web-pre-salon/">Koľko stojí web pre salón?</a>}
     <p>{t.footer}</p>
   </footer>
 
@@ -898,6 +899,12 @@ const schema = [
   }
 
   /* подвал */
+  .footer__link {
+    color: var(--muted);
+  }
+  .footer__link:hover {
+    color: var(--accent);
+  }
   .footer {
     display: flex;
     flex-wrap: wrap;

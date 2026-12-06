@@ -1,0 +1,305 @@
+---
+// Статья для SEO: отвечает на частый запрос «сколько стоит сайт для салона».
+// Только на словацком: ищут её словацкие владельцы салонов.
+import Layout from '../../../layouts/Layout.astro';
+import { site } from '../../../data/site';
+
+const title = 'Koľko stojí web pre salón v Bratislave (2026)';
+const description =
+  'Reálne ceny webu pre kaderníctvo, kozmetický či nechtový salón v Bratislave: freelancer, štúdio, agentúra. Čo zvyšuje cenu, mesačné náklady a čo musí web salónu mať.';
+const wa = `https://wa.me/${site.contacts.whatsapp}?text=${encodeURIComponent('Dobrý deň, čítal(a) som článok o cene webu pre salón.')}`;
+const published = '2026-12-06';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'sk',
+  datePublished: published,
+  dateModified: published,
+  author: { '@type': 'Person', name: 'Yevhenii Mazurenko', url: 'https://yevhenii-mazurenko.github.io/sk/' },
+  image: 'https://yevhenii-mazurenko.github.io/og-image.png',
+};
+---
+
+<Layout lang="sk" title={title} description={description} hreflang={false}>
+  <header class="top wrap">
+    <a href="/sk/" class="back">← Yevhenii · weby pre malé firmy</a>
+  </header>
+
+  <main class="art wrap">
+    <p class="meta">Aktualizované 6. decembra 2026 · čítanie na 4 minúty</p>
+    <h1>{title}</h1>
+    <p class="lead">
+      Krátka odpoveď: jednoduchý web pre salón stojí v Bratislave u freelancera približne <b>250 – 400 €</b>, u menšieho
+      štúdia <b>350 – 900 €</b> a v agentúre <b>od 3 000 €</b>. Mesačne potom platíte len doménu a prípadne rezervačný
+      systém. Nižšie je rozpis, čo cenu ovplyvňuje a na čo si dať pozor.
+    </p>
+
+    <h2>Ceny na trhu v Bratislave</h2>
+    <div class="table">
+      <table>
+        <thead>
+          <tr><th>Kto web robí</th><th>Typická cena</th><th>Pre koho</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Urobíte si sami (Wix, Webnode)</td><td>0 – 20 € mesačne</td><td>Ak máte čas a netrápi vás, ako web vyzerá v Google</td></tr>
+          <tr><td>Freelancer</td><td>250 – 400 €</td><td>Jeden salón, jednostránkový web s cenníkom a rezerváciou</td></tr>
+          <tr><td>Menšie štúdio</td><td>350 – 900 €</td><td>Viac stránok, viac jazykov, nastavenie Google profilu</td></tr>
+          <tr><td>Agentúra</td><td>od 3 000 €</td><td>Siete salónov, vlastný dizajn, kampane</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Ceny sú orientačné podľa verejných cenníkov bratislavských freelancerov, štúdií a agentúr (prieskum z decembra
+      2026). Ak vám niekto ponúka „web za 99 €“, väčšinou ide o šablónu bez úprav, alebo za ďalšie veci doplácate zvlášť.
+    </p>
+
+    <h2>Čo zvyšuje cenu</h2>
+    <ul>
+      <li><b>Počet stránok.</b> Jedna dlhá stránka (služby, cenník, tím, kontakt) salónu väčšinou stačí. Samostatné stránky pre každú službu pomáhajú v Google, ale stoja viac.</li>
+      <li><b>Jazyky.</b> V Bratislave má veľa salónov klientky, ktoré hovoria po ukrajinsky, rusky či anglicky. Každý jazyk navyše je obvykle +50 až +150 €.</li>
+      <li><b>Online rezervácia.</b> Napojenie Fresha, Notino, Bookio alebo Reservio je lacné. Vlastný rezervačný systém na mieru je drahý a pre malý salón sa takmer nikdy neoplatí.</li>
+      <li><b>Texty a fotky.</b> Ak ich máte (napríklad z Instagramu), ušetríte. Profesionálne fotenie salónu je samostatná položka.</li>
+    </ul>
+
+    <h2>Mesačné náklady po spustení</h2>
+    <ul>
+      <li><b>Doména</b> (napr. vassalon.sk): približne 10 – 15 € ročne. Má byť registrovaná na vaše meno, nie na webára.</li>
+      <li><b>Hosting:</b> pre jednoduchý web salónu často zadarmo (GitHub Pages, Netlify, Vercel), inak pár eur mesačne.</li>
+      <li><b>Rezervačný systém:</b> Bookio, Reservio či Booqme majú bezplatné tarify, platené verzie stoja zhruba do 30 € mesačne.</li>
+    </ul>
+    <p>Ak vám niekto účtuje 30 – 50 € mesačne „za správu“ a nič konkrétne za tým nie je, pýtajte sa, čo presne dostávate.</p>
+
+    <h2>Potrebujem web, keď mám Instagram a Freshu?</h2>
+    <p>
+      Instagram aj rezervačné platformy sú super, ale majú dve slabiny. Keď vás klientka hľadá v Google, platforma jej
+      vedľa vášho salónu ukáže aj ďalšie salóny v okolí. A Instagram nie je dobrý na cenník: klientky sa potom pýtajú v
+      správach a vy odpisujete medzi klientkami. Vlastný web je miesto, kde je všetko vaše: ceny, tím, mapa a tlačidlo
+      rezervácie, ktoré vedie do vašej Freshy alebo Bookia. Platformu teda neopúšťate, len k nej pridáte vlastný výklad.
+    </p>
+
+    <h2>Čo musí mať dobrý web salónu</h2>
+    <ul class="check">
+      <li>Tlačidlá „Zavolať“, „WhatsApp“ a „Rezervovať“ viditeľné hneď na mobile</li>
+      <li>Aktuálny cenník s orientačnými cenami (aspoň „od“)</li>
+      <li>Otváracie hodiny a mapa s adresou, ideálne aj kde zaparkovať</li>
+      <li>Fotky vašich prác a ľudí v tíme</li>
+      <li>Načítanie do 2 sekúnd na mobile: väčšina klientok príde z telefónu</li>
+      <li>Prepojenie s Google profilom firmy, aby vás našli na mape</li>
+    </ul>
+
+    <h2>Moje ceny</h2>
+    <p>
+      Som študent STU v Bratislave a robím weby pre salóny a malé firmy. Ceny mám pevné a zverejnené:
+    </p>
+    <div class="packs">
+      <div><b>Štart · 290 €</b><span>Jednostránkový web: služby a ceny, kontakty, mapa, tlačidlá na volanie a rezerváciu.</span></div>
+      <div><b>Biznis · 530 €</b><span>Do 5 stránok, 2 jazyky, Google profil a mapa, SEO pre vašu štvrť.</span></div>
+      <div><b>Biznis + rezervácia · 710 €</b><span>Všetko z Biznis + online rezervácia s upozornením na e-mail či SMS.</span></div>
+    </div>
+    <p>
+      Pozrite si <a href="/salon-demo/">ukážku webu pre salón</a> (fiktívny salón Lumi Studio). Prvú obrazovku webu pre
+      váš salón vám ukážem zadarmo, ešte predtým, ako niečo zaplatíte.
+    </p>
+
+    <div class="cta">
+      <a class="btn" href={wa} target="_blank" rel="noopener">Napísať na WhatsApp</a>
+      <a class="btn btn--ghost" href={`mailto:${site.contacts.email}`}>{site.contacts.email}</a>
+    </div>
+  </main>
+
+  <footer class="foot wrap">
+    <a href="/sk/">← Späť na hlavnú stránku</a>
+    <span>© 2026 {site.name} · {site.city}</span>
+  </footer>
+
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Layout>
+
+<style>
+  .wrap {
+    width: min(100% - 40px, 760px);
+    margin-inline: auto;
+  }
+  .top {
+    padding: 28px 0 0;
+  }
+  .back,
+  .foot a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .back:hover,
+  .foot a:hover {
+    color: var(--accent);
+  }
+  .art {
+    padding: 48px 0 32px;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  h1 {
+    font-size: clamp(30px, 5.4vw, 50px);
+    margin: 14px 0 22px;
+  }
+  h2 {
+    font-size: clamp(21px, 3vw, 28px);
+    margin: 48px 0 16px;
+  }
+  .lead {
+    font-size: 19px;
+  }
+  .art p,
+  .art li {
+    color: #d9d5cc;
+  }
+  .art p + p {
+    margin-top: 14px;
+  }
+  b {
+    color: var(--text);
+  }
+  .art a:not(.btn) {
+    color: var(--accent);
+  }
+  .table {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    min-width: 520px;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tr:last-child td {
+    border-bottom: 0;
+  }
+  th {
+    color: var(--muted);
+    font-weight: 600;
+    background: var(--surface);
+  }
+  td:nth-child(2) {
+    white-space: nowrap;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  /* на телефоне таблица превращается в карточки, чтобы не листать вбок */
+  @media (max-width: 600px) {
+    table {
+      min-width: 0;
+    }
+    thead {
+      display: none;
+    }
+    tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2px 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    tr:last-child {
+      border-bottom: 0;
+    }
+    td {
+      padding: 0;
+      border: 0;
+    }
+    td:first-child {
+      font-weight: 600;
+      color: var(--text);
+    }
+    td:nth-child(3) {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  }
+  .note {
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--muted) !important;
+  }
+  ul {
+    padding-left: 20px;
+    display: grid;
+    gap: 10px;
+  }
+  .check {
+    list-style: none;
+    padding: 0;
+  }
+  .check li {
+    padding-left: 30px;
+    position: relative;
+  }
+  .check li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .packs {
+    display: grid;
+    gap: 12px;
+    margin: 18px 0;
+  }
+  .packs div {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    display: grid;
+    gap: 4px;
+  }
+  .packs span {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 14px 22px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .btn--ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 28px 0 40px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>
