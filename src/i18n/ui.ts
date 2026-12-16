@@ -123,14 +123,6 @@ export const ui: Record<Lang, Dict> = {
       links: { demo: 'Open live demo', code: 'View code', channel: 'Open the channel' },
       items: [
         {
-          title: 'Discord bot for a Dota 2 community',
-          tag: 'Discord bot',
-          text: 'Sets members’ nicknames to their in-game names, hands out position roles, gathers parties with one command and shows player stats from OpenDota. Works on any server: admins configure it right in Discord, in English or Russian.',
-          stack: stacks.bot,
-          live: true,
-          link: links.bot,
-        },
-        {
           title: 'Salon website with online booking',
           tag: 'Website demo',
           text: 'Concept site for a fictional Bratislava salon “Lumi Studio”: price list, booking flow (service → day → time) designed for phones, reviews, map and opening hours. One fast HTML/CSS page, no templates. Real booking connects to Bookio, Reservio, Fresha or a custom widget.',
@@ -161,6 +153,14 @@ export const ui: Record<Lang, Dict> = {
           stack: stacks.scraper,
           live: true,
           link: links.scraper,
+        },
+        {
+          title: 'Discord bot for a Dota 2 community',
+          tag: 'Discord bot',
+          text: 'Sets members’ nicknames to their in-game names, hands out position roles, gathers parties with one command and shows player stats from OpenDota. Works on any server: admins configure it right in Discord, in English or Russian.',
+          stack: stacks.bot,
+          live: true,
+          link: links.bot,
         },
         {
           title: 'Shorts pipeline for my YouTube channel',
@@ -310,14 +310,6 @@ export const ui: Record<Lang, Dict> = {
       links: { demo: 'Otvoriť demo', code: 'Pozrieť kód', channel: 'Otvoriť kanál' },
       items: [
         {
-          title: 'Discord bot pre Dota 2 komunitu',
-          tag: 'Discord bot',
-          text: 'Nastaví členom prezývky podľa herných mien, rozdá roly pozícií, jedným príkazom zbiera partiu a ukazuje štatistiky hráčov z OpenDota. Funguje na akomkoľvek serveri: admin ho nastaví priamo v Discorde, po anglicky alebo rusky.',
-          stack: stacks.bot,
-          live: true,
-          link: links.bot,
-        },
-        {
           title: 'Web salónu s online rezerváciou',
           tag: 'Demo webu',
           text: 'Koncept webu pre vymyslený bratislavský salón „Lumi Studio“: cenník, rezervácia (služba → deň → čas) navrhnutá pre mobil, recenzie, mapa a otváracie hodiny. Rýchla stránka v HTML/CSS bez šablón. Skutočnú rezerváciu napojím na Bookio, Reservio, Fresha alebo vlastný widget.',
@@ -348,6 +340,14 @@ export const ui: Record<Lang, Dict> = {
           stack: stacks.scraper,
           live: true,
           link: links.scraper,
+        },
+        {
+          title: 'Discord bot pre Dota 2 komunitu',
+          tag: 'Discord bot',
+          text: 'Nastaví členom prezývky podľa herných mien, rozdá roly pozícií, jedným príkazom zbiera partiu a ukazuje štatistiky hráčov z OpenDota. Funguje na akomkoľvek serveri: admin ho nastaví priamo v Discorde, po anglicky alebo rusky.',
+          stack: stacks.bot,
+          live: true,
+          link: links.bot,
         },
         {
           title: 'Výroba Shorts pre môj YouTube kanál',
@@ -497,14 +497,6 @@ export const ui: Record<Lang, Dict> = {
       links: { demo: 'Відкрити демо', code: 'Подивитися код', channel: 'Відкрити канал' },
       items: [
         {
-          title: 'Discord-бот для спільноти Dota 2',
-          tag: 'Discord-бот',
-          text: 'Ставить учасникам ніки з гри, видає ролі позицій, збирає паті однією командою і показує статистику гравців з OpenDota. Працює на будь-якому сервері: адмін налаштовує його прямо в Discord, англійською чи російською.',
-          stack: stacks.bot,
-          live: true,
-          link: links.bot,
-        },
-        {
           title: 'Сайт салону з онлайн-записом',
           tag: 'Демо сайту',
           text: 'Концепт сайту для вигаданого братиславського салону «Lumi Studio»: прайс, запис (послуга → день → час), зручний на телефоні, відгуки, мапа й години роботи. Швидка сторінка на HTML/CSS без шаблонів. Справжній запис підключаю через Bookio, Reservio, Fresha або власний віджет.',
@@ -535,6 +527,14 @@ export const ui: Record<Lang, Dict> = {
           stack: stacks.scraper,
           live: true,
           link: links.scraper,
+        },
+        {
+          title: 'Discord-бот для спільноти Dota 2',
+          tag: 'Discord-бот',
+          text: 'Ставить учасникам ніки з гри, видає ролі позицій, збирає паті однією командою і показує статистику гравців з OpenDota. Працює на будь-якому сервері: адмін налаштовує його прямо в Discord, англійською чи російською.',
+          stack: stacks.bot,
+          live: true,
+          link: links.bot,
         },
         {
           title: 'Виробництво Shorts для мого YouTube-каналу',
@@ -684,14 +684,6 @@ export const ui: Record<Lang, Dict> = {
       links: { demo: 'Открыть демо', code: 'Посмотреть код', channel: 'Открыть канал' },
       items: [
         {
-          title: 'Discord-бот для сообщества Dota 2',
-          tag: 'Discord-бот',
-          text: 'Ставит участникам ники из игры, выдаёт роли позиций, собирает пати одной командой и показывает статистику игроков из OpenDota. Работает на любом сервере: админ настраивает его прямо в Discord, на английском или русском.',
-          stack: stacks.bot,
-          live: true,
-          link: links.bot,
-        },
-        {
           title: 'Сайт салона с онлайн-записью',
           tag: 'Демо сайта',
           text: 'Концепт сайта для выдуманного братиславского салона «Lumi Studio»: прайс, запись (услуга → день → время), удобная на телефоне, отзывы, карта и часы работы. Быстрая страница на HTML/CSS без шаблонов. Настоящую запись подключаю через Bookio, Reservio, Fresha или собственный виджет.',
@@ -722,6 +714,14 @@ export const ui: Record<Lang, Dict> = {
           stack: stacks.scraper,
           live: true,
           link: links.scraper,
+        },
+        {
+          title: 'Discord-бот для сообщества Dota 2',
+          tag: 'Discord-бот',
+          text: 'Ставит участникам ники из игры, выдаёт роли позиций, собирает пати одной командой и показывает статистику игроков из OpenDota. Работает на любом сервере: админ настраивает его прямо в Discord, на английском или русском.',
+          stack: stacks.bot,
+          live: true,
+          link: links.bot,
         },
         {
           title: 'Производство Shorts для моего YouTube-канала',
