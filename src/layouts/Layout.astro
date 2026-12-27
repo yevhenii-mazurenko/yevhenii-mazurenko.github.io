@@ -1,7 +1,6 @@
 ---
 // Общая обёртка каждой страницы: <head>, шрифты, глобальные стили.
-import '@fontsource-variable/unbounded';
-import '@fontsource-variable/onest';
+import '@fontsource-variable/wix-madefor-display';
 import { langs, type Lang } from '../data/site';
 
 interface Props {
@@ -26,7 +25,7 @@ const jsonLd = {
   url: site.href,
   jobTitle: 'Web developer',
   address: { '@type': 'PostalAddress', addressLocality: 'Bratislava', addressCountry: 'SK' },
-  knowsLanguage: ['sk', 'uk', 'en', 'ru'],
+  knowsLanguage: ['uk', 'en', 'ru'],
   sameAs: ['https://github.com/yevhenii-mazurenko', 'https://www.linkedin.com/in/yevhenii-mazurenko/', 'https://www.youtube.com/@dota30sec'],
 };
 ---
@@ -38,7 +37,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0e0e0c" />
+    <meta name="theme-color" content="#03100A" />
     <meta name="google-site-verification" content="9E5zFdTQpyhIDrStMoNj5eW6YZlDXy03K-t5hcC6G54" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -67,17 +66,17 @@ const jsonLd = {
 
 <style is:global>
   :root {
-    --bg: #0e0e0c;
-    --surface: #161613;
-    --line: #2b2a25;
-    --text: #f1eee6;
-    --muted: #a39f94;
-    --accent: #d4ff3a;
-    --accent-ink: #141605;
+    --bg: #03100a;
+    --surface: #0a2417;
+    --line: #1c4530;
+    --text: #eaf7ec;
+    --muted: #9dbfaa;
+    --accent: #3be477;
+    --accent-ink: #03100a;
     --radius: 18px;
     --wrap: 1160px;
-    --font-display: 'Unbounded Variable', system-ui, sans-serif;
-    --font-body: 'Onest Variable', system-ui, sans-serif;
+    --font-display: 'Wix Madefor Display Variable', system-ui, sans-serif;
+    --font-body: 'Wix Madefor Display Variable', system-ui, sans-serif;
     color-scheme: dark;
   }
 
@@ -85,11 +84,6 @@ const jsonLd = {
   *::before,
   *::after {
     box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 88px;
   }
 
   body {
@@ -108,7 +102,7 @@ const jsonLd = {
     font-family: var(--font-display);
     font-weight: 600;
     line-height: 1.12;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.04em;
     margin: 0;
   }
 
@@ -129,11 +123,5 @@ const jsonLd = {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 6px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
   }
 </style>

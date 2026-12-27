@@ -1,0 +1,804 @@
+/* Главная страница. Сначала раскладка, ниже кнопки и анимация. */
+
+.home {
+  --pad: clamp(20px, 5vw, 72px);
+  position: relative;
+  background: #03100a;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.45;
+}
+.home p {
+  text-wrap: pretty;
+}
+.home h1,
+.home h2,
+.home h3 {
+  font-weight: 600;
+}
+.slot {
+  position: relative;
+}
+
+/* ---------- страницы и их цвета ---------- */
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 96px var(--pad);
+}
+.page--wide {
+  padding-inline: 0;
+}
+.page--dark {
+  background: #03100a;
+  color: #eaf7ec;
+}
+.page--green {
+  background: #3be477;
+  color: #03100a;
+}
+.page--light {
+  background: #eaf7ec;
+  color: #03100a;
+}
+.page--forest {
+  background: #0a3a23;
+  color: #eaf7ec;
+}
+.page--mint {
+  background: #a9f0c0;
+  color: #03100a;
+}
+.page h2 {
+  font-size: clamp(48px, 7vw, 100px);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+}
+.leaf {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- первый экран ---------- */
+.page--hero {
+  justify-content: space-between;
+  padding: 20px var(--pad) 64px;
+}
+.head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+  font-size: 16px;
+}
+.head__name {
+  font-weight: 600;
+}
+.head__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+.head__langs {
+  display: flex;
+  gap: 2px;
+  margin: 0 -10px;
+}
+.lng {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.hero {
+  position: relative;
+  padding-top: 48px;
+}
+.hero h1 {
+  max-width: 760px;
+  font-size: clamp(50px, 7.6vw, 110px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+.hero__lead {
+  max-width: 400px;
+  margin: 28px 0 36px;
+  font-size: 21px;
+}
+.hero__cta {
+  animation-delay: 0.62s !important;
+}
+
+/* ---------- услуги ---------- */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+  padding: 32px var(--pad);
+  text-decoration: none;
+}
+.row h3 {
+  flex: 1.8 1 320px;
+  font-size: clamp(32px, 4vw, 58px);
+  line-height: 1.05;
+}
+.row__text {
+  flex: 1 1 240px;
+}
+.row__price {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.go {
+  display: inline-flex;
+}
+
+/* ---------- работы ---------- */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+.top p {
+  max-width: 340px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+.page--light .top p {
+  max-width: 420px;
+}
+.page--forest .top p {
+  color: #bfe3cb;
+}
+.works {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 48px 32px;
+  margin-top: 48px;
+}
+.work {
+  display: block;
+  text-decoration: none;
+}
+.shot {
+  position: relative;
+  display: block;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.work__line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 20px;
+  font-size: 22px;
+  font-weight: 600;
+}
+.work__demo {
+  color: #146b3a;
+  font-size: 18px;
+  white-space: nowrap;
+}
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 28px;
+  margin-top: 28px;
+}
+.more .ul {
+  padding: 10px 0;
+  font-weight: 600;
+}
+
+/* ---------- цены ---------- */
+.prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px 0;
+  margin-top: 28px;
+}
+.price {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-decoration: none;
+}
+.plant {
+  display: block;
+}
+.price__body {
+  display: block;
+  padding: 26px 24px 0 0;
+  border-top: 5px solid #3be477;
+}
+.price__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  min-height: 34px;
+}
+.price h3 {
+  font-size: 21px;
+  letter-spacing: normal;
+}
+.tag {
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: #3be477;
+  color: #03100a;
+  font-size: 14px;
+  font-weight: 600;
+}
+.price__sum {
+  display: block;
+  margin: 6px 0 8px;
+  font-weight: 600;
+  font-size: 76px;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+.price__text {
+  display: block;
+  max-width: 300px;
+  min-height: 54px;
+  color: #bfe3cb;
+}
+.price__pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 10px;
+  font-weight: 600;
+  color: #3be477;
+}
+
+/* ---------- вопросы ---------- */
+.faq {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px 80px;
+}
+.faq h2 {
+  flex: 1 1 300px;
+}
+.faq__list {
+  flex: 1.7 1 330px;
+  min-width: 0;
+}
+
+/* ---------- контакты ---------- */
+.page--contact {
+  padding: 96px var(--pad) 32px;
+}
+.contact {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+}
+.contact h2 {
+  margin-bottom: 44px;
+  font-size: clamp(72px, 11.4vw, 166px);
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+}
+.contact__mail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 20px;
+  font-size: 19px;
+  font-weight: 600;
+}
+.contact__mail .ul {
+  padding: 10px 0;
+}
+.contact__mail .txt {
+  color: #3be477;
+}
+.contact__speak {
+  margin-top: 12px;
+  font-size: 17px;
+  color: #bfe3cb;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 28px;
+  font-size: 16px;
+}
+.foot .ul {
+  padding: 10px 0;
+}
+
+/* ---------- боковая навигация и лист на весь экран ---------- */
+.stemnav {
+  position: fixed;
+  z-index: 20;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none; /* включает pages.js */
+  flex-direction: column;
+}
+.wipe {
+  position: fixed;
+  z-index: 30;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  display: none;
+}
+html.arrive body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 29;
+  background: #3be477;
+}
+
+@media (max-width: 800px) {
+  .page--hero {
+    justify-content: flex-start;
+  }
+  .hero {
+    padding-top: 24px;
+  }
+  .plant {
+    width: 120px;
+    height: auto;
+  }
+}
+
+/* ---------- кнопки, наведение, анимация ---------- */
+:focus-visible {
+  outline: 3px solid #eaf7ec;
+  outline-offset: 4px;
+}
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  height: 64px;
+  padding: 0 32px 0 8px;
+  border-radius: 32px;
+  overflow: hidden;
+  background: #3be477;
+  color: #03100a;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.45;
+  transition:
+    transform 0.25s,
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.btn:hover {
+  color: #03100a;
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.ico {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+}
+.ico:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #03100a;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ico svg {
+  position: relative;
+  color: #3be477;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.3s;
+}
+.lbl {
+  position: relative;
+  transition: color 0.3s;
+}
+.btn:hover .ico:before {
+  transform: scale(14);
+  background: #eaf7ec;
+}
+.btn:hover .ico svg {
+  transform: translateX(4px);
+  color: #03100a;
+}
+.row {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #03100a;
+  transition:
+    color 0.3s,
+    padding 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.row:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #03100a;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.go {
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.shot {
+  overflow: hidden;
+  border-radius: 22px;
+}
+.shot img {
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  .row:hover {
+    color: #3be477;
+  }
+  .row:hover:before {
+    transform: none;
+  }
+  .row:hover .go {
+    transform: translateX(12px);
+  }
+  .work:hover img {
+    transform: scale(1.05);
+  }
+}
+.stem {
+  stroke-dasharray: 1;
+}
+@keyframes up {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes open {
+  from {
+    transform: scale(0.1);
+  }
+}
+.in {
+  animation: up 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s backwards;
+}
+.ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.ln span {
+  display: block;
+  animation: line 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s backwards;
+}
+.ln + .ln span {
+  animation-delay: 0.27s;
+}
+@keyframes line {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes rustle {
+  25% {
+    rotate: 7deg;
+  }
+  60% {
+    rotate: -5deg;
+  }
+}
+.lv path {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@media (max-width: 800px) {
+  .stemnav {
+    display: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+[data-wait] .work,
+[data-wait] .row > *,
+[data-wait] details,
+[data-wait] h2,
+[data-wait] .price > span > * {
+  opacity: 0;
+}
+[data-page] .work,
+[data-page] .row > *,
+[data-page] details,
+[data-page] h2,
+[data-page] .price > span > * {
+  animation: up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+[data-wait] * {
+  animation: none !important;
+}
+[data-wait] .stem {
+  stroke-dashoffset: 1;
+}
+[data-wait] .lv path {
+  transform: scale(0);
+}
+.row:nth-child(3) > *,
+details:nth-child(2),
+.work:nth-child(2),
+.price:nth-child(2) > span > * {
+  animation-delay: 0.08s !important;
+}
+.row:nth-child(4) > *,
+details:nth-child(3),
+.price:nth-child(3) > span > * {
+  animation-delay: 0.16s !important;
+}
+.row:nth-child(5) > *,
+details:nth-child(4) {
+  animation-delay: 0.24s !important;
+}
+.stem {
+  animation: draw 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
+}
+.lv path {
+  animation: open 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) 0.35s backwards;
+}
+.lv path:nth-child(n + 3) {
+  animation-delay: 0.5s;
+}
+.lv path:nth-child(n + 5) {
+  animation-delay: 0.65s;
+}
+.lng:hover,
+.lng[aria-current] {
+  opacity: 1;
+}
+.lng[aria-current] {
+  font-weight: 700;
+  color: #3be477;
+}
+.txt {
+  position: relative;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.txt:after,
+.ul:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ul {
+  position: relative;
+  text-decoration: none;
+}
+.txt:hover:after,
+.ul:hover:after {
+  transform: none;
+  transform-origin: left;
+}
+.badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  margin: -44px;
+  border-radius: 50%;
+  background: #3be477;
+  color: #03100a;
+  translate: var(--x, 50%) var(--y, 50%);
+  scale: 0;
+  transition: scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.price .lv path {
+  transition: none;
+}
+@media (hover: hover) {
+  .work:hover .badge {
+    scale: 1;
+  }
+  .price:hover .go {
+    transform: translateX(8px);
+  }
+  .price:hover .lv path {
+    animation: rustle 0.7s ease-in-out both;
+  }
+  .price:hover .lv path:nth-child(even) {
+    animation-delay: 0.07s;
+  }
+}
+details {
+  border-top: 2px solid #03100a;
+  interpolate-size: allow-keywords;
+}
+details:last-child {
+  border-bottom: 2px solid #03100a;
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 0;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details p {
+  margin: 0;
+  padding: 0 64px 30px 0;
+  max-width: 680px;
+  font-size: 19px;
+}
+details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    content-visibility 0.5s allow-discrete;
+}
+details[open]::details-content {
+  height: auto;
+}
+.plus {
+  flex: none;
+}
+.plus path {
+  transform-origin: 20px 22px;
+  transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.plus .l1 {
+  transform: rotate(16deg) scale(0.72);
+}
+.plus .l2 {
+  transform: rotate(-16deg) scale(0.72);
+}
+details[open] .plus path,
+summary:hover .plus path {
+  transform: none;
+}
+.stemnav button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.stemnav svg {
+  overflow: visible;
+}
+.stemnav path {
+  transform-origin: 50% 50%;
+  scale: 0.4;
+  opacity: 0.55;
+  transition:
+    scale 0.5s cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.3s;
+}
+.stemnav button:hover path,
+.stemnav button[aria-current] path {
+  scale: 1;
+  opacity: 1;
+}
+.stemnav span {
+  position: absolute;
+  right: 46px;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0;
+  translate: 8px 0;
+  transition:
+    opacity 0.25s,
+    translate 0.35s;
+  pointer-events: none;
+}
+.stemnav button:hover span,
+.stemnav button:focus-visible span {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  details::details-content,
+  *:after {
+    transition: none !important;
+  }
+}
+.txt {
+  text-decoration: none;
+}
