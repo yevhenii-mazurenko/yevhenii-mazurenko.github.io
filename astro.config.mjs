@@ -14,7 +14,7 @@ export default defineConfig({
   // Карта сайта для Google: sitemap-index.xml со всеми языковыми версиями
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      filter: (page) => !page.includes('/404') && !page.includes('/courier/'),
       i18n: {
         defaultLocale: 'en',
         locales: { en: 'en', sk: 'sk', uk: 'uk', ru: 'ru' },

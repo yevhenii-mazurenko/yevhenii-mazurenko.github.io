@@ -112,7 +112,7 @@ const schema = {
 
   <footer class="foot wrap">
     <a href="/sk/">← Späť na hlavnú stránku</a>
-    <span>© 2026 {site.name} · {site.city}</span>
+    <span>© {new Date().getFullYear()} {site.name} · {site.city}</span>
   </footer>
 
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />

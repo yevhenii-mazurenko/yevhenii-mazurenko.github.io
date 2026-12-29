@@ -1,0 +1,83 @@
+---
+// Обёртка для юридических страниц бота Courier. Сам текст лежит в src/pages/courier/*.md
+import Layout from './Layout.astro';
+
+const { title, description } = Astro.props.frontmatter;
+---
+
+<Layout lang="en" title={title} description={description} noindex>
+  <main class="policy">
+    <a class="back" href="/">← Yevhenii Mazurenko</a>
+    <article><slot /></article>
+    <p class="links"><a href="/courier/privacy/">Privacy Policy</a> · <a href="/courier/terms/">Terms of Service</a></p>
+  </main>
+</Layout>
+
+<style>
+  .policy {
+    width: min(100% - 40px, 760px);
+    margin-inline: auto;
+    padding: 28px 0 56px;
+    overflow-wrap: anywhere;
+  }
+  .back {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .links {
+    margin-top: 48px;
+  }
+  /* :global, потому что HTML из markdown не получает scoped-классы Astro */
+  article :global(h1) {
+    font-size: clamp(30px, 5.4vw, 50px);
+    margin: 40px 0 20px;
+  }
+  article :global(h2) {
+    font-size: clamp(21px, 3vw, 28px);
+    margin: 40px 0 14px;
+  }
+  article :global(p + p) {
+    margin-top: 14px;
+  }
+  article :global(a),
+  .links a {
+    color: var(--accent);
+  }
+  article :global(ul) {
+    padding-left: 20px;
+    display: grid;
+    gap: 10px;
+  }
+  article :global(table) {
+    width: 100%;
+    margin: 0 0 18px;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  article :global(th),
+  article :global(td) {
+    text-align: left;
+    vertical-align: top;
+    padding: 12px 14px 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 600px) {
+    article :global(thead) {
+      display: none;
+    }
+    article :global(tr) {
+      display: block;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    article :global(td) {
+      display: block;
+      padding: 0 0 6px;
+      border: 0;
+    }
+    article :global(td:first-child) {
+      font-weight: 600;
+    }
+  }
+</style>
